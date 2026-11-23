@@ -22,7 +22,8 @@ class Manifests(unittest.TestCase):
         self.assertIn(f"name: {p['name']}", front)
 
     def test_no_bytecode_shipped(self):
-        self.assertEqual(list(ROOT.rglob("*.pyc")), [])
+        tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+        self.assertEqual([p for p in tracked if p.endswith(".pyc") or "__pycache__" in p], [])
 
 
 class Build(unittest.TestCase):
