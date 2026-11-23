@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=960">
+<title>birthday-card-pool intro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;700&display=block" rel="stylesheet">
+<style>
+:root{--paper:#faf7f1;--ink:#28372f;--forest:#344c3c;--muted:#5f6a60;--clay:#9c614b;--love:#b9596f;--cream:#f5ede0;--line:#e4ddd0;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',Arial,sans-serif;--hand:'Caveat',cursive;
+  --ease:cubic-bezier(.23,1,.32,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:960px;height:540px;overflow:hidden;background:var(--paper)}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:relative;width:960px;height:540px;overflow:hidden;
+  background:radial-gradient(circle at 1px 1px,rgba(156,97,75,.13) 1px,transparent 1.4px) 0 0/22px 22px,
+             radial-gradient(ellipse at 82% 20%,#fbefe6 0,transparent 55%),var(--paper)}
+.abs{position:absolute}
+svg{display:block;width:100%;height:100%}
+
+/* ---- timing helpers: every element reads its own --d (start) and, for scenes, --e (end) ---- */
+.scene{position:absolute;inset:0;opacity:0;animation:fadeIn .5s ease var(--d) both,fadeOut .5s ease calc(var(--e) - .5s) forwards}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+.pop{animation:pop .7s var(--spring) var(--d) both}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotate(var(--r0,-8deg))}to{opacity:1;transform:scale(1) rotate(var(--r,0deg))}}
+.rise{animation:rise .7s var(--ease) var(--d) both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.pin{animation:pin .8s var(--spring) var(--d) both}
+@keyframes pin{from{opacity:0;transform:translateY(-36px) rotate(calc(var(--r,0deg) - 7deg)) scale(1.06)}to{opacity:1;transform:translateY(0) rotate(var(--r,0deg)) scale(1)}}
+.fade{animation:fadeIn .6s ease var(--d) both}
+.bob{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+
+/* ---- shared furniture ---- */
+.kicker{position:absolute;left:48px;top:34px;font:600 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--clay);display:flex;align-items:center;gap:12px}
+.kicker:before{content:"";width:26px;height:1px;background:var(--clay)}
+.h{position:absolute;left:48px;top:58px;font:500 44px/1.05 var(--serif);color:var(--forest);letter-spacing:-.01em}
+.h i{color:var(--love)}
+.sub{position:absolute;left:50px;top:112px;font:600 25px/1 var(--hand);color:var(--clay)}
+.made{position:absolute;right:108px;bottom:24px;font:500 12px/1 var(--sans);color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 11px}
+.dots{position:absolute;right:48px;top:30px;display:flex;gap:7px}
+.dots b{width:9px;height:9px;border-radius:50%;background:#e4d8c8}
+.dots b.on{background:var(--love)}
+
+/* scene 0: title */
+.title{position:absolute;left:58px;top:96px;font:500 64px/1.0 var(--serif);color:var(--forest);letter-spacing:-.015em}
+.title i{color:var(--love)}
+.lede{position:absolute;left:60px;top:316px;font:400 21px/1.45 var(--sans);color:var(--muted);width:390px}
+.skillpill{position:absolute;left:60px;top:414px;display:flex;align-items:center;gap:10px;background:var(--forest);color:#fff;border-radius:12px;padding:12px 18px;font:500 16px/1 var(--sans)}
+.skillpill code{font:600 16px/1 ui-monospace,Menlo,monospace;color:#f6e7c8}
+.arch{position:absolute;left:560px;top:62px;width:330px;height:420px;border-radius:165px 165px 26px 26px;background:linear-gradient(#f6ece0,#efe2d1);box-shadow:inset 0 -8px 24px rgba(156,97,75,.08)}
+.arch img{position:absolute;left:25px;top:70px;width:280px;height:280px}
+.tagcard{position:absolute;left:770px;top:420px;transform:rotate(-5deg);background:#fffaf2;border:1px solid var(--line);box-shadow:0 6px 16px rgba(80,50,30,.12);padding:10px 16px;font:500 italic 24px/1 var(--serif);color:var(--clay)}
+.st{position:absolute;width:64px;height:64px;filter:drop-shadow(0 6px 8px rgba(120,70,50,.18))}
+
+/* paper cards */
+.note{position:absolute;width:262px;min-height:208px;background:#fffdf8;border:1px solid var(--line);border-radius:6px;padding:74px 22px 20px;box-shadow:0 10px 24px rgba(80,50,30,.10),0 2px 4px rgba(80,50,30,.06)}
+.note:before{content:"";position:absolute;left:50%;top:-11px;width:86px;height:24px;margin-left:-43px;background:rgba(233,143,171,.42);transform:rotate(-3deg)}
+.note.t2:before{background:rgba(157,181,138,.48)}.note.t3:before{background:rgba(242,193,78,.5)}
+.note .ic{position:absolute;left:20px;top:16px;width:52px;height:52px;filter:drop-shadow(0 5px 6px rgba(120,70,50,.18))}
+.note .num{position:absolute;right:18px;top:20px;font:700 30px/1 var(--hand);color:#d9c6b0}
+.note h3{font:600 23px/1.1 var(--serif);color:var(--forest);margin-bottom:8px}
+.note p{font:400 15.5px/1.45 var(--sans);color:var(--muted)}
+
+/* scene 2: card doors */
+.cardbox{position:absolute;left:52px;top:160px;width:500px;height:333px;border-radius:16px;overflow:hidden;background:#fffaf2;box-shadow:0 18px 40px rgba(80,50,30,.16);perspective:1400px}
+.cardbox .inside{position:absolute;left:0;top:0;width:500px;animation:pan 5.2s ease-in-out var(--d) both}
+@keyframes pan{from{transform:translateY(0)}to{transform:translateY(-168px)}}
+.door{position:absolute;top:0;height:333px;background-image:url(img/example-cover.svg);background-size:500px 333px;backface-visibility:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)}
+.door.l{left:0;width:300px;background-position:0 0;transform-origin:0 50%;animation:openL 1.6s cubic-bezier(.65,0,.35,1) var(--d) both}
+.door.r{left:300px;width:200px;background-position:-300px 0;transform-origin:100% 50%;animation:openR 1.6s cubic-bezier(.65,0,.35,1) var(--d) both}
+@keyframes openL{from{transform:rotateY(0)}to{transform:rotateY(-104deg)}}
+@keyframes openR{from{transform:rotateY(0)}to{transform:rotateY(104deg)}}
+.door.l:after,.door.r:after{content:"";position:absolute;top:150px;width:7px;height:34px;border-radius:4px;background:#6d4430}
+.door.l:after{right:14px}.door.r:after{left:14px}
+.hand{position:absolute;font:700 30px/1.1 var(--hand);color:var(--love)}
+.hand.g{color:var(--forest)}.hand.c{color:var(--clay)}
+.arrow{position:absolute;width:70px;height:40px}
+
+/* scene 3: pool */
+.shot{position:absolute;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 30px rgba(80,50,30,.10);overflow:hidden}
+.shot img{display:block;width:100%}
+.xfade{animation:fadeIn .45s ease var(--d) both}
+.wand{position:absolute;width:44px;height:44px;background:url(WAND) 0 0/44px 44px no-repeat;animation:wandIn 1.4s var(--ease) var(--d) both}
+@keyframes wandIn{from{opacity:0;transform:translate(120px,90px)}to{opacity:1;transform:translate(0,0)}}
+.say{position:absolute;font:400 17px/1.45 var(--sans);color:var(--muted);width:330px}
+.say b{display:block;font:600 24px/1.15 var(--serif);color:var(--forest);margin-bottom:4px}
+
+/* scene 5: end */
+.big{position:absolute;left:0;right:0;text-align:center;font:500 72px/1 var(--serif);color:var(--forest)}
+.big i{color:var(--love)}
+.ticks{position:absolute;left:0;right:0;top:310px;display:flex;justify-content:center;gap:34px;font:700 31px/1 var(--hand);color:var(--clay)}
+.ticks span{display:flex;align-items:center;gap:10px}
+.box{width:26px;height:26px;border:2.5px solid var(--clay);border-radius:6px;position:relative}
+.box svg{position:absolute;left:1px;top:-6px;width:28px;height:28px;stroke-dasharray:40;stroke-dashoffset:40;animation:tick .45s ease var(--d) forwards}
+@keyframes tick{to{stroke-dashoffset:0}}
+.try{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:396px;display:flex;align-items:center;gap:14px;background:var(--forest);color:#fff;border-radius:14px;padding:16px 24px;font:500 19px/1 var(--sans);white-space:nowrap}
+.try q{font:600 19px/1 ui-monospace,Menlo,monospace;color:#f6e7c8;quotes:"“" "”"}
+.foot{position:absolute;left:0;right:0;top:470px;text-align:center;font:400 16px/1.4 var(--sans);color:var(--muted)}
+.spark{position:absolute;width:34px;height:34px;animation:twinkle 1.6s ease-in-out infinite;animation-delay:var(--t,0s)}
+@keyframes twinkle{0%,100%{transform:scale(.7);opacity:.55}50%{transform:scale(1.1);opacity:1}}
+.balloonC{position:absolute;left:430px;top:540px;width:100px;height:140px;animation:float 2.4s var(--ease) var(--d) both}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-500px)}}
+.corner{position:absolute;right:30px;bottom:20px;width:62px;height:86px;animation:fadeIn .5s ease 4.5s both,fadeOut .5s ease 32.5s forwards}
+@media (prefers-reduced-motion:reduce){.bob,.spark{animation:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- persistent corner mascot: the clay balloon from the page -->
+  <div class="corner"><div class="bob" style="width:100%;height:100%">BALLOON</div></div>
+
+  <!-- ============ 0 · title (0 – 5s) ============ -->
+  <section class="scene" style="--d:0s;--e:5s">
+    <div class="kicker fade" style="--d:.2s">A Claude Code skill</div>
+    <div class="title rise" style="--d:.3s">A birthday card<br>the whole team<br><i>signs.</i></div>
+    <div class="lede rise" style="--d:.9s">Plus a gift pool that never feels awkward. One link, made in your own claude.ai.</div>
+    <div class="skillpill rise" style="--d:1.4s"><code>birthday-card-pool</code></div>
+    <div class="arch fade" style="--d:.4s"><img src="img/example-hero.svg" alt=""></div>
+    <div class="st pop" style="left:596px;top:96px;--d:1.2s;--r:-10deg">HEART</div>
+    <div class="st pop" style="left:842px;top:120px;--d:1.4s;--r:8deg">GBALLOON</div>
+    <div class="st pop" style="left:548px;top:300px;--d:1.6s;--r:-6deg">CAKE</div>
+    <div class="st pop" style="left:850px;top:300px;--d:1.8s;--r:6deg">PLANT</div>
+    <div class="st pop" style="left:612px;top:420px;--d:2.0s;--r:0deg">CUP</div>
+    <div class="st pop" style="left:792px;top:62px;--d:2.2s;width:40px;height:40px">SPARKLE</div>
+    <div class="tagcard pop" style="--d:2.4s;--r:-5deg">for Alex</div>
+    <div class="made">Made-up example · Alex and everyone here are invented</div>
+  </section>
+
+  <!-- ============ 1 · before (5 – 12.5s) ============ -->
+  <section class="scene" style="--d:5s;--e:12.5s">
+    <div class="kicker">Before the page</div>
+    <div class="dots"><b class="on"></b><b></b><b></b><b></b></div>
+    <div class="h">You and <i>your</i> agent set it up</div>
+    <div class="note pin" style="left:52px;top:226px;--d:5.7s;--r:-2deg"><div class="ic">STAR</div><div class="num">1</div><h3>Answer 8 questions</h3><p>Who it’s for, the per-person range, who collects the money, the deadline.</p></div>
+    <div class="note t2 pin" style="left:349px;top:214px;--d:7.1s;--r:1.5deg"><div class="ic">CUP</div><div class="num">2</div><h3>Your agent finds gifts</h3><p>Real prices with fees, voucher expiry, photo permission. Nothing made up.</p></div>
+    <div class="note t3 pin" style="left:646px;top:230px;--d:8.5s;--r:-1deg"><div class="ic">GIFT</div><div class="num">3</div><h3>One file, one command</h3><p>Fill in the settings, build, publish on claude.ai. Share the link.</p></div>
+    <div class="made">Made-up example · Alex and everyone here are invented</div>
+  </section>
+
+  <!-- ============ 2 · the card (12.5 – 20s) ============ -->
+  <section class="scene" style="--d:12.5s;--e:20s">
+    <div class="kicker">On the page</div>
+    <div class="dots"><b></b><b class="on"></b><b></b><b></b></div>
+    <div class="h">Everyone signs <i>one</i> card</div>
+    <div class="cardbox fade" style="--d:12.6s">
+      <img class="inside" style="--d:15.2s" src="img/open.png" alt="">
+      <div class="door l" style="--d:13.6s"></div><div class="door r" style="--d:13.6s"></div>
+    </div>
+    <div class="hand rise" style="left:600px;top:196px;--d:14.4s">The cover opens<br>like two doors</div>
+    <div class="hand c rise" style="left:600px;top:290px;--d:15.8s">Pick a handwriting,<br>a colour, a sticker</div>
+    <div class="hand g rise" style="left:600px;top:384px;--d:17.2s">Drag your note<br>anywhere you like</div>
+    <div class="made">Made-up example · Alex and everyone here are invented</div>
+  </section>
+
+  <!-- ============ 3 · the pool (20 – 27.5s) ============ -->
+  <section class="scene" style="--d:20s;--e:27.5s">
+    <div class="kicker">On the page</div>
+    <div class="dots"><b></b><b></b><b class="on"></b><b></b></div>
+    <div class="h">Chip in <i>quietly</i></div>
+    <div class="shot rise" style="left:52px;top:164px;width:470px;--d:20.4s">
+      <img src="img/chips.png" alt="">
+      <img class="abs xfade" style="left:0;top:-5px;--d:22.6s" src="img/chips-hover.png" alt="">
+    </div>
+    <div class="wand" style="left:205px;top:268px;--d:21.3s"></div>
+    <div class="say rise" style="left:560px;top:168px;--d:21s"><b>A gift box, not a name</b>Hover a box to see who, for collecting money later. Nobody is singled out.</div>
+    <div class="shot rise" style="left:52px;top:350px;width:400px;--d:24.2s"><img src="img/vote.png" alt=""></div>
+    <div class="say rise" style="left:560px;top:282px;--d:23.4s"><b>Nothing is paid here</b>Joining is a rough headcount. The organiser collects money their own way.</div>
+    <div class="say rise" style="left:560px;top:392px;--d:24.8s"><b>A quick vote</b>Coffee or plants? Everyone sees the totals.</div>
+    <div class="made">Made-up example · Alex and everyone here are invented</div>
+  </section>
+
+  <!-- ============ 4 · gifts (27.5 – 33.5s) ============ -->
+  <section class="scene" style="--d:27.5s;--e:33.5s">
+    <div class="kicker">On the page</div>
+    <div class="dots"><b></b><b></b><b></b><b class="on"></b></div>
+    <div class="h">Heart the gift <i>ideas</i></div>
+    <div class="shot rise" style="left:52px;top:150px;width:300px;--d:27.9s"><img src="img/card1.png" alt=""></div>
+    <div class="st pop" style="left:300px;top:128px;width:56px;height:56px;--d:28.9s;--r:10deg">HEART</div>
+    <div class="shot rise" style="left:392px;top:176px;width:520px;--d:29.6s"><img src="img/loved.png" alt=""></div>
+    <div class="hand c rise" style="left:420px;top:448px;--d:30.6s">Most loved, and within the pool</div>
+    <div class="made">Made-up example · Alex and everyone here are invented</div>
+  </section>
+
+  <!-- ============ 5 · end (33.5 – 39s) ============ -->
+  <section class="scene" style="--d:33.5s;--e:41s">
+    <div class="balloonC" style="--d:33.6s">BALLOON</div>
+    <div class="spark" style="left:250px;top:90px;--t:.2s">SPARKLE</div>
+    <div class="spark" style="left:690px;top:70px;--t:.7s">SPARKLE</div>
+    <div class="spark" style="left:170px;top:300px;--t:1.1s">SPARKLE</div>
+    <div class="spark" style="left:770px;top:280px;--t:.4s">SPARKLE</div>
+    <div class="big rise" style="top:206px;--d:34s">All <i>done.</i></div>
+    <div class="ticks">
+      <span class="rise" style="--d:34.6s"><i class="box"><svg viewBox="0 0 28 28"><path d="M5 15l6 6L24 6" fill="none" stroke="#b9596f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" style="--d:35s"/></svg></i>card signed</span>
+      <span class="rise" style="--d:35.1s"><i class="box"><svg viewBox="0 0 28 28"><path d="M5 15l6 6L24 6" fill="none" stroke="#b9596f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" style="--d:35.5s"/></svg></i>vote in</span>
+      <span class="rise" style="--d:35.6s"><i class="box"><svg viewBox="0 0 28 28"><path d="M5 15l6 6L24 6" fill="none" stroke="#b9596f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" style="--d:36s"/></svg></i>gift hearted</span>
+    </div>
+    <div class="try rise" style="--d:36.4s">Try it: say <q>make a birthday page for Sam</q></div>
+    <div class="foot rise" style="--d:36.9s">birthday-card-pool · a skill for Claude Code</div>
+  </section>
+</div>
+<script>
+// Live playback loops every 41 s. Recording pauses this and seeks every animation instead.
+const LOOP = 41000;
+window.__seek = (ms) => { document.getAnimations().forEach((a) => { a.pause(); a.currentTime = ms; }); };
+if (!location.search.includes('record')) {
+  const start = performance.now();
+  setInterval(() => { const t = (performance.now() - start) % LOOP; if (t < 60) document.getAnimations().forEach((a) => { a.currentTime = 0; a.play(); }); }, 50);
+}
+</script>
+</body>
+</html>

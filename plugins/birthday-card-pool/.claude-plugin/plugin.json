@@ -1,0 +1,9 @@
+{
+  "name": "birthday-card-pool",
+  "description": "Build and publish a shared birthday page as a claude.ai Artifact: a clay-style card everyone signs, an optional gift pool, and a Vote button on researched gift ideas.",
+  "version": "1.0.0",
+  "author": { "name": "Huiyan Wan" },
+  "repository": "https://github.com/wan-huiyan/birthday-card-pool",
+  "license": "MIT",
+  "keywords": ["birthday", "card", "gift-pool", "artifact", "claude-ai", "team"]
+}

@@ -1,0 +1,349 @@
+{
+ "$schema-doc": "An invented example. Every person, provider, price and link here is made up: replace all of it. See config/schema.md for every key.",
+ "person": {
+  "name": "Alex",
+  "pronouns": {
+   "they": "they",
+   "them": "them",
+   "their": "their",
+   "theirs": "theirs"
+  },
+  "noun": "birthday star"
+ },
+ "brand": {
+  "name": "Leaf & Latte",
+  "mark": "gift"
+ },
+ "locale": "en-GB",
+ "currencySymbol": "£",
+ "themeColor": "#344c3c",
+ "city": "Riverton",
+ "storagePrefix": "alex-bday-example",
+ "budget": {
+  "perPersonMin": 5,
+  "perPersonMax": 10,
+  "simpleGift": 60,
+  "giftLimit": 125
+ },
+ "images": {
+  "assetsDir": "../../config/example-assets",
+  "hero": {
+   "file": "example-hero.svg",
+   "width": 1024,
+   "height": 1024,
+   "alt": "A placeholder clay character in a party hat with a cake (replace with {names} portrait)"
+  },
+  "cover": {
+   "file": "example-cover.svg",
+   "width": 1536,
+   "height": 1024,
+   "seamFraction": 0.6,
+   "alt": "Placeholder clay characters in party hats with cakes, in five columns",
+   "description": "five placeholder clay characters in party hats",
+   "caption": "A placeholder cover. Replace it with your own clay picture."
+  }
+ },
+ "hero": {
+  "lines": [
+   "A little birthday love,",
+   "from all of us.",
+   "Let’s make something lovely happen."
+  ]
+ },
+ "categories": [
+  {
+   "id": "coffee",
+   "label": "Coffee",
+   "icon": "cup",
+   "art": "cup"
+  },
+  {
+   "id": "plants",
+   "label": "Plants",
+   "icon": "plant",
+   "art": "plant"
+  }
+ ],
+ "pairing": {
+  "categories": [
+   "coffee",
+   "plants"
+  ],
+  "headline": [
+   "A good cup.",
+   "A little green."
+  ],
+  "default": {
+   "label": "Two small adventures",
+   "reason": "A coffee class and a plant workshop, booked on dates that suit {them}."
+  }
+ },
+ "catalogue": {
+  "reviewedDate": "1 January 2027",
+  "experiences": [
+   {
+    "id": "coffee-taster",
+    "category": "coffee",
+    "provider": "Riverton Coffee School",
+    "providerId": "coffee-example",
+    "name": "Barista taster",
+    "price": 40,
+    "duration": 2,
+    "keepsake": "A bag of freshly roasted beans",
+    "description": "Learn to pull an espresso and steam milk on a café machine.",
+    "pros": [
+     "Beans to take home included",
+     "Small group",
+     "Weekday and weekend sessions"
+    ],
+    "cons": [
+     "No latte art in this session",
+     "Standing for most of the class",
+     "Voucher cannot be extended"
+    ],
+    "area": "Riverton centre",
+    "location": "12 Mill Lane, Riverton",
+    "voucherLabel": "Valid for 12 months",
+    "voucherShort": "12-month voucher",
+    "voucherNote": "Choose the barista taster voucher for one person.",
+    "collection": "Comes home the same day.",
+    "giftUrl": "https://example.com/coffee-taster/gift-voucher",
+    "classUrl": "https://example.com/coffee-taster",
+    "sources": [
+     {
+      "label": "Voucher page",
+      "url": "https://example.com/coffee-taster/gift-voucher"
+     },
+     {
+      "label": "Class page",
+      "url": "https://example.com/coffee-taster"
+     }
+    ],
+    "image": "example-coffee.svg",
+    "pickLabel": "A small treat",
+    "private": {
+     "recommendationReason": "Invented example of a private note: never shipped to the page."
+    }
+   },
+   {
+    "id": "coffee-latte",
+    "category": "coffee",
+    "provider": "Riverton Coffee School",
+    "providerId": "coffee-example",
+    "name": "Latte art class",
+    "price": 58,
+    "duration": 2.5,
+    "keepsake": "A latte art jug",
+    "description": "Practise pouring hearts and tulips with a trainer.",
+    "pros": [
+     "Jug to take home",
+     "Includes milk-steaming basics",
+     "Beginners welcome"
+    ],
+    "cons": [
+     "Weekend sessions only",
+     "Small classes book up early",
+     "Travel not included"
+    ],
+    "area": "Riverton centre",
+    "location": "12 Mill Lane, Riverton",
+    "voucherLabel": "Valid for 12 months",
+    "voucherShort": "12-month voucher",
+    "voucherNote": "Choose the latte art class voucher for one person.",
+    "collection": "Comes home the same day.",
+    "giftUrl": "https://example.com/coffee-latte/gift-voucher",
+    "classUrl": "https://example.com/coffee-latte",
+    "sources": [
+     {
+      "label": "Voucher page",
+      "url": "https://example.com/coffee-latte/gift-voucher"
+     },
+     {
+      "label": "Class page",
+      "url": "https://example.com/coffee-latte"
+     }
+    ],
+    "image": "example-coffee.svg"
+   },
+   {
+    "id": "coffee-roast",
+    "category": "coffee",
+    "provider": "Mill Lane Roastery",
+    "providerId": "coffee-example",
+    "name": "Roasting workshop",
+    "price": 95,
+    "duration": 3,
+    "keepsake": "Their own roasted blend",
+    "description": "Roast and blend a small batch of beans to take home.",
+    "pros": [
+     "Own blend to take home",
+     "Roastery tour included",
+     "Tasting session"
+    ],
+    "cons": [
+     "Three hours long",
+     "Venue has stairs",
+     "Monthly sessions only"
+    ],
+    "area": "Riverton centre",
+    "location": "12 Mill Lane, Riverton",
+    "voucherLabel": "Valid for 12 months",
+    "voucherShort": "12-month voucher",
+    "voucherNote": "Choose the roasting workshop voucher for one person.",
+    "collection": "Comes home the same day.",
+    "giftUrl": "https://example.com/coffee-roast/gift-voucher",
+    "classUrl": "https://example.com/coffee-roast",
+    "sources": [
+     {
+      "label": "Voucher page",
+      "url": "https://example.com/coffee-roast/gift-voucher"
+     },
+     {
+      "label": "Class page",
+      "url": "https://example.com/coffee-roast"
+     }
+    ],
+    "image": "example-coffee.svg"
+   },
+   {
+    "id": "plants-terrarium",
+    "category": "plants",
+    "provider": "Little Green Plant Studio",
+    "providerId": "plants-example",
+    "name": "Terrarium workshop",
+    "price": 45,
+    "duration": 2,
+    "keepsake": "A finished terrarium",
+    "description": "Build a small glass terrarium with mosses and ferns.",
+    "pros": [
+     "Glass and plants included",
+     "Goes home the same day",
+     "Step-free studio"
+    ],
+    "cons": [
+     "Terrarium is fragile to carry",
+     "Evening sessions only",
+     "Voucher valid 6 months"
+    ],
+    "area": "Riverton centre",
+    "location": "12 Mill Lane, Riverton",
+    "voucherLabel": "Valid for 12 months",
+    "voucherShort": "12-month voucher",
+    "voucherNote": "Choose the terrarium workshop voucher for one person.",
+    "collection": "Comes home the same day.",
+    "giftUrl": "https://example.com/plants-terrarium/gift-voucher",
+    "classUrl": "https://example.com/plants-terrarium",
+    "sources": [
+     {
+      "label": "Voucher page",
+      "url": "https://example.com/plants-terrarium/gift-voucher"
+     },
+     {
+      "label": "Class page",
+      "url": "https://example.com/plants-terrarium"
+     }
+    ],
+    "image": "example-plants.svg",
+    "imagePosition": "50% 45%"
+   },
+   {
+    "id": "plants-kokedama",
+    "category": "plants",
+    "provider": "Little Green Plant Studio",
+    "providerId": "plants-example",
+    "name": "Kokedama class",
+    "price": 55,
+    "duration": 1.5,
+    "keepsake": "Two kokedama plants",
+    "description": "Wrap a houseplant in a moss ball and learn how to care for it.",
+    "pros": [
+     "Two plants to take home",
+     "Short session",
+     "Care guide included"
+    ],
+    "cons": [
+     "Messy: wear old clothes",
+     "Weekends only",
+     "Small group minimum"
+    ],
+    "area": "Riverton centre",
+    "location": "12 Mill Lane, Riverton",
+    "voucherLabel": "Valid for 12 months",
+    "voucherShort": "12-month voucher",
+    "voucherNote": "Choose the kokedama class voucher for one person.",
+    "collection": "Comes home the same day.",
+    "giftUrl": "https://example.com/plants-kokedama/gift-voucher",
+    "classUrl": "https://example.com/plants-kokedama",
+    "sources": [
+     {
+      "label": "Voucher page",
+      "url": "https://example.com/plants-kokedama/gift-voucher"
+     },
+     {
+      "label": "Class page",
+      "url": "https://example.com/plants-kokedama"
+     }
+    ],
+    "image": "example-plants.svg"
+   },
+   {
+    "id": "plants-styling",
+    "category": "plants",
+    "provider": "Example Garden Shop",
+    "providerId": "plants-example",
+    "name": "Plant styling afternoon",
+    "price": 85,
+    "duration": 3,
+    "keepsake": "Three potted plants",
+    "description": "Pick, pot and style three houseplants with a florist.",
+    "pros": [
+     "Three plants and pots included",
+     "Tea and cake included",
+     "Delivery option"
+    ],
+    "cons": [
+     "Plants are heavy to carry",
+     "Three hours long",
+     "Delivery costs extra"
+    ],
+    "area": "Riverton centre",
+    "location": "12 Mill Lane, Riverton",
+    "voucherLabel": "Valid for 12 months",
+    "voucherShort": "12-month voucher",
+    "voucherNote": "Choose the plant styling afternoon voucher for one person.",
+    "collection": "Comes home the same day.",
+    "giftUrl": "https://example.com/plants-styling/gift-voucher",
+    "classUrl": "https://example.com/plants-styling",
+    "sources": [
+     {
+      "label": "Voucher page",
+      "url": "https://example.com/plants-styling/gift-voucher"
+     },
+     {
+      "label": "Class page",
+      "url": "https://example.com/plants-styling"
+     }
+    ],
+    "image": "example-plants.svg"
+   }
+  ],
+  "photos": [
+   {
+    "file": "example-coffee.svg",
+    "provider": "Riverton Coffee School",
+    "credit": "Placeholder drawing from the birthday kit",
+    "caption": "Placeholder coffee picture",
+    "page": "https://example.com/",
+    "image": "https://example.com/"
+   },
+   {
+    "file": "example-plants.svg",
+    "provider": "Little Green Plant Studio",
+    "credit": "Placeholder drawing from the birthday kit",
+    "caption": "Placeholder plant picture",
+    "page": "https://example.com/",
+    "image": "https://example.com/"
+   }
+  ]
+ }
+}

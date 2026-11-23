@@ -1,0 +1,12 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "wan-huiyan-birthday-card-pool",
+  "description": "Build and publish a shared birthday page as a claude.ai Artifact: a clay-style card everyone signs, an optional gift pool, and a Vote button on researched gift ideas.",
+  "owner": { "name": "Huiyan Wan" },
+  "plugins": [{
+    "name": "birthday-card-pool",
+    "source": "./plugins/birthday-card-pool",
+    "description": "Build and publish a shared birthday page as a claude.ai Artifact: a clay-style card everyone signs, an optional gift pool, and a Vote button on researched gift ideas.",
+    "version": "1.0.0"
+  }]
+}
