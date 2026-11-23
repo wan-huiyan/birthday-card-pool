@@ -8,7 +8,9 @@ hand-pressed shapes, matte surfaces, gentle highlights, warm pastel colours):
 | Card cover | The card that opens like two doors, and the "see the cover up close" dialog | 1536×1024 (3:2, landscape) | `images.cover` |
 | Hero portrait | Top of the page, beside the name; also the link preview image | 1254×1254 or 1024×1024 (square) | `images.hero` |
 
-Use whichever image generator the organiser has. Save both files in `<EVENT>/assets/` and put their real
+Use whichever image generator the organiser has. The page this kit came from used ChatGPT's image generator: the
+organiser gave it a screenshot of the team's surprise birthday video call and asked for 3D clay characters, and it
+made both the cover and the portrait from that one screenshot. Save both files in `<EVENT>/assets/` and put their real
 pixel width and height in the config (on a Mac: `sips -g pixelWidth -g pixelHeight <file>`).
 
 ## 1. Source photo and consent

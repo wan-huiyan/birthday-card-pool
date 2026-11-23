@@ -60,7 +60,7 @@ that stays, write the venue's generic access facts as plain facts about the venu
 
 | Question | Why it matters | Default if no view | Where it goes |
 |---|---|---|---|
-| Who should get **edit** access? | On the accounts tested, only editors could sign. But an editor can change the whole page, including prices, names and voucher links, not just sign it | Editors: only people the organiser would trust with the voucher links. The organiser re-checks the voucher link and price on the provider's own site before paying | Share list in `brief.md` |
+| Who should get **edit** access? | Viewers cannot sign or vote at all; everyone who takes part needs Contributor or Editor access. But an editor can change the whole page, including prices, names and voucher links, not just sign it | Editors: only people the organiser would trust with the voucher links. The organiser re-checks the voucher link and price on the provider's own site before paying | Share list in `brief.md` |
 
 ### The card and the look
 
@@ -94,7 +94,7 @@ not say them, and people need to know before they sign.
 - Per person, currency:
 - Money: collector, method, pay deadline, who fronts the cost:
 - Surplus / shortfall plan; who pays any on-the-day fee:
-- Invite list (name, email, has claude.ai account? editor or viewer?):
+- Invite list (name, email, has claude.ai account? Contributor or Editor? (never Viewer)):
 - Birthday, hand-over date, signing deadline, surprise?:
 - Categories and city or area:
 - Cover photo source; consent (who, date):

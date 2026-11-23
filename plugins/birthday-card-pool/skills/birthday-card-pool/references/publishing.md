@@ -106,8 +106,12 @@ drafts are keyed on them.
   Someone without an account cannot sign: use the fallback agreed in the interview (they send their message,
   the organiser signs for them).
 - **Test with one real invitee before sending to everyone.** Ask them to open the page and sign. If they see a
-  "view-only" message instead of the signing form, their invitation needs **editor** access. (On the account
-  where this kit was tested, only editors could sign; viewers could only read.)
+  "view-only" message, or nothing happens when they press Vote, they were invited as a **Viewer**. Viewers can
+  never write to the page's database (signatures, votes, chip-ins); invite them as a **Contributor** (if the Share
+  menu offers it) or an **Editor**. The db rules only ask for `interact`, which Contributors have.
+- **If many people cannot be invited one by one** (a large team, people outside the owner's claude.ai
+  organisation), a claude.ai Artifact is the wrong host: build the page and serve it yourself behind your own
+  sign-in, with a small stand-in for `window.claude` that stores signatures and votes.
 - **Editors can change the whole page, not just sign it.** An editor can republish the artifact with different
   prices, names or voucher links. Only give edit access to people you would trust with the voucher links, and
   the organiser re-checks the real voucher link and price on the provider's own site before paying.

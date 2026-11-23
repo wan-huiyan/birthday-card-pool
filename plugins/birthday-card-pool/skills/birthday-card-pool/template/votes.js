@@ -214,7 +214,7 @@ export function initVotes({ isValidHeart, getLocalHearts, setLocalHearts, onChan
     try { allowed = user && typeof user.can === 'function' ? await user.can('data.write') : null; } catch { allowed = null; }
     canWrite = Boolean(myId) && allowed !== false;
     if (!myId) readOnly('Sign in to Claude to vote. You can still see everyone’s votes.');
-    else if (!canWrite) readOnly('Your access to this page is view-only, so you can see the votes but not add yours.');
+    else if (!canWrite) readOnly('Your access to this page is view-only, so you can see the votes but not add yours. Ask the organiser to invite you as a Contributor or Editor.');
     else emit();
     const slow = setTimeout(() => { status = loaded ? 'error' : 'slow'; emit(); }, 10000);
     try {

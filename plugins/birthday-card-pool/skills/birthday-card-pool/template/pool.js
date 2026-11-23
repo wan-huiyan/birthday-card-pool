@@ -380,7 +380,7 @@ export function initPool({ onChange, notify }) {
   }
   function failure(caught) {
     if (caught && caught.code === 'invalid_argument') {
-      readOnly('Your access to this page is view-only, so you can read the card but not sign it here. Ask the organiser to add you as an editor.');
+      readOnly('Your access to this page is view-only, so you can read the card but not sign it here. Ask the organiser to invite you as a Contributor or Editor.');
       return 'This page is view-only for you. Ask the organiser to add you.';
     }
     if (caught && caught.code === 'quota_exceeded') return 'The card is full right now. Please contact the organiser.';
@@ -604,7 +604,7 @@ export function initPool({ onChange, notify }) {
     canWrite = Boolean(myId) && allowed !== false;
     setBusy(false);
     if (!myId) readOnly('Sign in to Claude to sign the card.');
-    else if (!canWrite) readOnly('Your access to this page is view-only, so you can read the card but not sign it here. Ask the organiser to add you as an editor.');
+    else if (!canWrite) readOnly('Your access to this page is view-only, so you can read the card but not sign it here. Ask the organiser to invite you as a Contributor or Editor.');
     else renderAll();
     const timer = setTimeout(() => setStatus(loaded ? 'Reconnecting · showing last update' : 'Still connecting…', 'error'), 10000);
     pool.onSnapshot((snap) => {

@@ -63,6 +63,7 @@ Each birthday is published as its own Artifact, so it gets its own shared databa
 
 ## Limitations
 
+- **Everyone who signs or votes must be invited as a Contributor or Editor.** Viewers, and anyone opening a view-only link, can read the page but every button that saves stays inert.
 - Publishes to **claude.ai Artifacts** only. People outside the owner's claude.ai organisation may not be able to open or sign it; to share wider you need your own hosting and a replacement for `window.claude`.
 - The page collects names and notes, not money. Collecting the pool happens elsewhere.
 - Gift research is done by Claude on the web at build time; prices go stale. The page shows the date they were checked.
@@ -77,6 +78,7 @@ Each birthday is published as its own Artifact, so it gets its own shared databa
 
 | Version | Date | Changes |
 |---|---|---|
+| 1.1.0 | 2026-11-23 | Clay art from a screenshot of the team's video call is now the default step (tested with ChatGPT's image generator). Sharing: Viewers can never sign or vote, so invite people as Contributors or Editors |
 | 1.0.0 | 2026-11-23 | First public release. Per-gift **Vote** button and "Leading the vote" list; category vote relabelled as a quick lean; vote hop and optional candle glow |
 
 ## License

@@ -29,7 +29,7 @@ not set `KIT=...` once and reuse it: write the real absolute paths into every co
 | Publishing (steps 7-8) | The claude.ai **Artifact** tool, and the `artifact-capabilities` skill | Build and test locally, then hand the `out/` folder and the printed publish details to someone whose Claude has them. Without them the page cannot be published |
 | Exporting who chipped in (step 11) | The `ArtifactData` tool (deferred: load it with ToolSearch, `select:ArtifactData`) | Read the names off the page instead (hover the clay gift icons) |
 | Research (step 2) | Web search and page fetching | Ask the organiser for the gift links and prices, and mark each fact "from the organiser, not checked" in `brief.md` |
-| Cover art (step 3) | An image generator | Ask the organiser for both pictures. `images.cover` and `images.hero` are required; a simple clay-style drawing with no faces is fine |
+| Cover art (step 3) | An image generator | Ask the organiser for a screenshot of the team's video call (the cover) and a photo of the birthday person (the portrait). An image generator turns them into 3D clay characters. `images.cover` and `images.hero` are required. A clay drawing with no faces is only the fallback when people do not agree to appear |
 | Testing (step 6) | A browser tool (Playwright or Claude in Chrome) | Ask the organiser to open the local test page and send screenshots at desktop and phone width |
 
 ## Before you start
@@ -61,7 +61,13 @@ Each step ends with a check. Do not move on until it passes.
    credit, and 3 pros and 3 cons. Unknowns are written as unknown, never guessed. The organiser has seen a table
    with the columns gift, total price, voucher validity, main con, date checked, and removed what they don't want.
 
-3. **Make the cover art and hero portrait.** Follow `references/cover-art.md`.
+3. **Make the cover art and hero portrait.** Follow `references/cover-art.md`. The default, and the look the page is
+   designed around: the organiser sends a screenshot of a team video call (a grid of faces), you crop out names and
+   chat, and the organiser has an image generator redraw it in a **3D clay** style. Claude cannot make the images
+   itself: give the organiser the prompts from `cover-art.md` to paste. Tested route: ChatGPT's image generator,
+   given the screenshot of the surprise birthday call (so it knows what everyone looks like) and asked for 3D clay
+   characters. Same for the portrait of the birthday person. Do not fall
+   back to simple flat or hand-drawn shapes unless the people shown have not agreed to appear.
    *Check:* cover is 1536×1024 (or another 3:2 size), portrait is square, both in `<EVENT>/assets/`, the
    people shown have agreed, and you have chosen a `seamFraction` that falls in a gap between faces.
 
@@ -108,8 +114,10 @@ Each step ends with a check. Do not move on until it passes.
    empty when others arrive.
    *Check:* the organiser's note shows inside the card.
 
-10. **Share.** The page starts private. Everyone who signs needs a claude.ai account and an invitation by email
-    from the claude.ai Share menu. **Editors can change the whole page, not just sign it**, including prices,
+10. **Share.** The page starts private. Everyone who signs **or votes** needs a claude.ai account and an invitation by email
+    from the claude.ai Share menu **with Contributor or Editor access. Viewers cannot sign, vote or chip in**: the
+    Artifact runtime never lets a Viewer write to the page's database, so for them every button stays inert. A plain
+    "anyone with the link" share gives view access only. Test with one invitee before sending to everyone. **Editors can change the whole page, not just sign it**, including prices,
     names and voucher links, so only give edit access to people you would trust with the voucher links, and the
     organiser re-checks the real voucher link and price on the provider's own site before paying. Send the
     **share message** from `references/organiser-questions.md` with the link: it says that ticking "chip in" is a
