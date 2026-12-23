@@ -1,5 +1,7 @@
 # birthday-card-pool
 
+Every signer needs a claude.ai account, so if anyone in your group has none, use [GroupTogether](https://www.grouptogether.com/us/group-cards/birthday/) instead: it says signing needs no account.
+
 A Claude Code skill that builds a shared birthday page for a colleague or friend and publishes it as a claude.ai Artifact: a clay-style card everyone signs, an optional gift pool people join while signing, and a **Vote** button on each researched gift idea.
 
 [![GitHub release](https://img.shields.io/github/v/release/wan-huiyan/birthday-card-pool)](https://github.com/wan-huiyan/birthday-card-pool/releases)
@@ -32,8 +34,8 @@ Claude: (asks the required questions: pronouns, budget, 1–4 gift categories, c
 Or clone the skill folder directly:
 
 ```bash
-git clone https://github.com/wan-huiyan/birthday-card-pool.git /tmp/birthday-card-pool
-cp -r /tmp/birthday-card-pool/plugins/birthday-card-pool/skills/birthday-card-pool ~/.claude/skills/
+git clone --depth 1 https://github.com/wan-huiyan/birthday-card-pool.git /tmp/birthday-card-pool
+mkdir -p ~/.claude/skills && cp -R /tmp/birthday-card-pool/plugins/birthday-card-pool/skills/birthday-card-pool ~/.claude/skills/birthday-card-pool
 ```
 
 ## What the page has
