@@ -51,7 +51,7 @@ mkdir -p ~/.claude/skills && cp -R /tmp/birthday-card-pool/plugins/birthday-card
 | Category lean | A quick, just-for-fun pick between gift categories (for example Coffee or Plants) |
 | Motion | The vote icon hops when you vote; optional flickering candle glow on the hero portrait. All motion stops under "reduce motion" |
 
-Each birthday is published as its own Artifact, so it gets its own shared database of signatures and votes. Each person can write only their own entry.
+Each birthday is published as its own Artifact, so it gets its own shared database of signatures and votes. Each person can write only their own entry in that database. **Editors can do more: they can change the page itself**, including prices and voucher links, so give edit access only to people you trust with those.
 
 ## How it works
 
