@@ -20,7 +20,7 @@ HEAD = '<script src="fake-claude.js"></script>\n<script src="demo.js"></script>\
 HIDE = '<style>#pool-sync{display:none}</style>\n'  # the fake database would call itself "Live"
 BANNER = ('\n  <p style="margin:0;padding:10px 16px;background:#24352b;color:#fff;font:15px/1.45 system-ui,sans-serif;'
           'text-align:center"><strong>Read-only demo.</strong> Everyone and everything here is invented. Nothing you '
-          'type or tap is saved. <a style="color:#fff" href="https://github.com/wan-huiyan/birthday-card-pool">'
+          'type or tap is saved. <a style="color:#fff;text-decoration:underline" href="https://github.com/wan-huiyan/birthday-card-pool">'
           'Make your own</a></p>')
 
 
