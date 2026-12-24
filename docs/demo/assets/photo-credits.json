@@ -1,0 +1,18 @@
+[
+  {
+    "file": "example-coffee.svg",
+    "provider": "Example Coffee School",
+    "credit": "Placeholder drawing from the birthday kit",
+    "caption": "Placeholder coffee picture",
+    "page": "https://example.com/",
+    "image": "https://example.com/"
+  },
+  {
+    "file": "example-plants.svg",
+    "provider": "Example Plant Studio",
+    "credit": "Placeholder drawing from the birthday kit",
+    "caption": "Placeholder plant picture",
+    "page": "https://example.com/",
+    "image": "https://example.com/"
+  }
+]

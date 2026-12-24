@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en-GB" data-trail="glints" data-secret="qzxwvkjqzxwvkjfinaleonly">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#344c3c">
+  <meta name="description" content="A little birthday love for Alex. Sign their birthday card, chip in to a shared gift, and choose a Riverton coffee or plants experience together.">
+  <meta property="og:title" content="For Alex, with love — Leaf &amp; Latte">
+  <meta property="og:description" content="A birthday card, a shared gift pool, and a lovely experience made possible together.">
+  <meta property="og:type" content="website">
+  <meta property="og:image:alt" content="A placeholder clay character in a party hat with a cake (replace with Alex’s portrait)">
+  <title>For Alex, with love — Leaf &amp; Latte</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Gaegu:wght@400;700&family=Pacifico&family=Patrick+Hand&family=Sniglet:wght@400;800&family=Gamja+Flower&family=Hi+Melody&family=Poor+Story&family=Gochi+Hand&family=Short+Stack&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pool.css">
+  <link rel="stylesheet" href="birthday.css">
+  <link rel="stylesheet" href="join-pool.css">
+  <link rel="stylesheet" href="gentle-gifts.css">
+  <link rel="stylesheet" href="card.css">
+  <link rel="stylesheet" href="motion-hero.css">
+  <link rel="stylesheet" href="motion-card.css">
+  <link rel="stylesheet" href="motion-gift.css">
+  <link rel="stylesheet" href="motion-extra.css">
+<script src="fake-claude.js"></script>
+<script src="demo.js"></script>
+<style>#pool-sync{display:none}</style>
+</head>
+<body>
+  <p style="margin:0;padding:10px 16px;background:#24352b;color:#fff;font:15px/1.45 system-ui,sans-serif;text-align:center"><strong>Read-only demo.</strong> Everyone and everything here is invented. Nothing you type or tap is saved. <a style="color:#fff" href="https://github.com/wan-huiyan/birthday-card-pool">Make your own</a></p>
+  <a class="skip-link" href="#card">Skip to the birthday card</a>
+  <header class="site-header wrap">
+    <a class="brand" href="#" aria-label="Leaf and Latte home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36"><rect x="6" y="14" width="24" height="6" rx="1.5"/><path d="M8 20v11h20V20M18 14v17"/><path d="M18 14h-5a3.5 3.5 0 1 1 3.5-3.5Zm0 0h5a3.5 3.5 0 1 0-3.5-3.5Z"/></svg></span><span>Leaf <i>&</i> Latte</span></a>
+    <nav aria-label="Main navigation"><a href="#card" class="nav-edit">The card</a><a href="#finder" class="nav-edit">The gift</a><button type="button" class="saved-nav" id="open-saved"><span class="icon" data-icon="heart"></span> Your votes <span class="saved-count" id="saved-count">0</span></button></nav>
+  </header>
+
+  <main>
+    <section class="hero birthday-hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="little-line"></span> A LITTLE BIRTHDAY MAGIC</p>
+        <h1 id="hero-title" data-sticker-word="Alex" data-stickers="cake hat heart balloon star sparkle gift">For Alex.<br>With a little <em>love.</em></h1>
+        <p class="hero-description">A little birthday love,<br>from all of us.<br>Let’s make something lovely happen.</p>
+        <div class="birthday-hero-actions"><a href="#card" class="button primary hero-button">Sign their card <span class="icon" data-icon="pen"></span></a><a class="birthday-call-link" href="#finder">See the gift ideas <span aria-hidden="true">↓</span></a></div>
+        <p class="hero-caption">Coffee &amp; plants <span>·</span> Riverton <span>·</span> Gifts from £40</p>
+      </div>
+      <div class="birthday-hero-visual" data-floaters="cup plant">
+        <figure class="birthday-portrait">
+          <img src="assets/example-hero.svg" width="1024" height="1024" alt="A placeholder clay character in a party hat with a cake (replace with Alex’s portrait)" fetchpriority="high">
+        </figure>
+        <span class="birthday-portrait-note">The birthday star</span>
+        <span class="birthday-love-note">with love,<br><em>from all of us</em></span>
+      </div>
+    </section>
+
+    <section id="card" class="card-section wrap" aria-labelledby="card-title">
+      <div class="card-heading">
+        <h2 id="card-title">Sign Alex’s card.</h2>
+        <p class="card-heading-note"><span id="card-count">Be the first to sign</span><span class="pool-sync" id="pool-sync" role="status">Connecting…</span></p>
+      </div>
+      <div class="card-open">
+        <div class="card-inside">
+          <p class="sheet-hint" id="sheet-hint">Messages are visible to everyone with this link.</p>
+          <div class="card-stage is-closed" id="card-stage" data-cover-w="1536" data-cover-h="1024" data-seam="0.6">
+          <button type="button" class="card-doors" id="card-doors" aria-expanded="false" aria-controls="sheet-scroll">
+            <span class="card-door door-left" aria-hidden="true"><span class="door-art"></span><span class="door-handle"></span></span>
+            <span class="card-door door-right" aria-hidden="true"><span class="door-art"></span><span class="door-handle"></span></span>
+            <span class="door-tag">Open the card</span>
+            <span class="sr-only">The card cover: five placeholder clay characters in party hats. Opens to the messages inside.</span>
+          </button>
+          <div class="card-sheet-scroll" id="sheet-scroll" inert>
+            <div class="card-sheet" id="card-sheet">
+              <h3 class="card-inside-title">Happy birthday, <em>Alex.</em></h3>
+              <div id="stamps" class="stamps"></div>
+              <div id="signatures" class="signatures"></div>
+              <p class="signatures-empty" id="signatures-empty" hidden>The inside of the card is still blank. Your words could be the first.</p>
+            </div>
+          </div>
+          </div>
+          <p class="sheet-scroll-hint">Scroll sideways to see the whole card.</p>
+          <p class="card-stage-note"><button type="button" class="text-button birthday-call-open" aria-haspopup="dialog">See the cover up close</button><button type="button" class="text-button" id="card-close" hidden>Close the card</button></p>
+        </div>
+        <div class="sign-panel" id="sign-panel">
+          <h3 id="sign-title">Add a few words.</h3>
+          <p class="sign-intro" id="sign-intro">Write, pick your style, then drag your note to any spot in the card.</p>
+          <form id="sign-form" novalidate>
+            <label class="pool-field" for="contributor-name"><span>Your name</span><input id="contributor-name" name="name" type="text" autocomplete="name" maxlength="60" placeholder="e.g. Jo" required></label>
+            <label class="pool-field" for="card-message"><span>Your message</span><textarea id="card-message" name="message" rows="4" maxlength="280" placeholder="Happy birthday, Alex! …"></textarea><span class="field-count" id="message-count" aria-live="polite">280 characters left</span></label>
+            <fieldset class="style-set"><legend>Handwriting</legend><div class="font-options" id="font-options"></div></fieldset>
+            <fieldset class="style-set"><legend>Colour</legend><div class="ink-options" id="ink-options"></div></fieldset>
+            <fieldset class="style-set"><legend>Texture</legend><div class="texture-options" id="texture-options"></div></fieldset>
+            <fieldset class="style-set"><legend>Sparkles</legend><div class="sparkle-options" id="sparkle-options"></div></fieldset>
+            <label class="tilt-field" for="tilt"><span>Tilt</span><input type="range" id="tilt" min="-10" max="10" step="0.5" value="0" aria-describedby="tilt-value"><output id="tilt-value" for="tilt">0°</output></label>
+            <fieldset class="style-set wand-bar" id="wand-bar" hidden><legend>Extra sparkles</legend>
+            <button type="button" class="wand-toggle" id="wand-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="wand-stick" d="m3.5 20.5 11-11"/><path class="wand-stick" d="m13 8 3 3"/><path class="wand-star" d="M18 1.8c.4 2.4 1.2 3.2 3.6 3.6-2.4.4-3.2 1.2-3.6 3.6-.4-2.4-1.2-3.2-3.6-3.6 2.4-.4 3.2-1.2 3.6-3.6Z"/><path class="wand-star" d="M9 2.5c.2 1.2.6 1.6 1.8 1.8-1.2.2-1.6.6-1.8 1.8-.2-1.2-.6-1.6-1.8-1.8 1.2-.2 1.6-.6 1.8-1.8Z"/></svg><span id="wand-toggle-label">Magic wand</span></button>
+            <div class="wand-tools" id="wand-tools" hidden>
+              <div class="wand-kinds" id="wand-kinds" role="radiogroup" aria-label="Sparkle to add"></div>
+              <div class="wand-actions"><button type="button" class="text-button" id="wand-undo">Undo</button><button type="button" class="text-button" id="wand-clear">Clear mine</button><span class="wand-count" id="wand-count"></span></div>
+            </div>
+            <p class="wand-help" id="wand-help" aria-live="polite"></p>
+          </fieldset>
+            <label class="chip-in" for="chip-in"><input type="checkbox" id="chip-in" checked><span><strong>Count me in for the gift, too</strong><small>Roughly £5–£10 each, arranged privately before buying. Nothing is paid here.</small></span></label>
+            <p class="pool-form-error" id="pool-form-error" role="alert" hidden></p>
+            <button class="button primary pool-submit" id="pool-submit" type="submit">Sign the card</button><button class="text-button pool-cancel" id="pool-cancel" type="button" hidden>Cancel</button>
+          </form>
+          <div class="signed-state" id="signed-state" hidden>
+            <p class="signed-line" id="signed-line"></p>
+            <div class="signed-actions"><button type="button" class="button secondary" id="edit-signature">Edit or move my note</button><button type="button" class="text-button" id="toggle-pool"></button><button type="button" class="text-button" id="remove-signature">Remove my signature</button></div>
+          </div>
+          <p class="pool-save-note" id="pool-save-note" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+      <p id="pool-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+    </section>
+
+    <section id="finder" class="finder wrap" aria-labelledby="finder-title">
+      <div class="finder-heading"><h2 id="finder-title">One lovely gift, together.</h2><button type="button" class="button secondary share-pool" id="share-pool">Copy page link</button></div>
+      <div class="gift-layout">
+        <div class="pool-overview">
+          <div class="pool-live-row"><span class="pool-count" id="pool-count">No one has chipped in yet</span></div>
+          <div class="pool-estimated-total" aria-label="Estimated gift pool"><span class="pool-total-label">Estimated gift pool</span><strong><span id="pool-min">—</span><span class="pool-range-divider" aria-hidden="true">–</span><span id="pool-max">—</span></strong><p id="pool-estimate-note">A rough guide based on £5–£10 per person, not money pledged or collected.</p></div>
+          <div class="pool-progress-panel" id="pool-progress-panel"><div class="pool-next"><span id="pool-next-label">A little birthday possibility</span><strong id="pool-next-amount"></strong></div><div class="pool-progress" id="pool-progress" role="progressbar" aria-label="Estimated progress towards a gift" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="pool-progress-possible" id="pool-progress-possible"></span><span class="pool-progress-comfortable" id="pool-progress-comfortable"></span></div><p class="pool-progress-note" id="pool-progress-note">Loading the shared pool…</p><div class="pool-milestones" id="pool-milestones"></div></div>
+        </div>
+        <div class="gift-side">
+          <h3 class="gift-side-title">Chipping in <span id="pool-roster-count"></span></h3>
+          <div id="pool-roster" class="pool-chips"><p class="pool-roster-empty">Loading who’s in…</p></div>
+          <p class="gift-side-cta" id="gift-side-cta"></p>
+          <fieldset class="gift-choice vote-choice"><legend>Which kind would they love?</legend><p class="vote-hint">A quick lean, just for fun. The real vote is on each gift below.</p><div class="vote-options"><button type="button" class="vote-option" data-vote-kind="coffee" aria-pressed="false" disabled><span class="vote-option-top"><span class="icon" data-icon="cup"></span><span class="vote-name">Coffee</span><span class="vote-count" id="vote-count-coffee">–</span></span><span class="vote-bar" aria-hidden="true"><span id="vote-bar-coffee"></span></span></button><button type="button" class="vote-option" data-vote-kind="plants" aria-pressed="false" disabled><span class="vote-option-top"><span class="icon" data-icon="plant"></span><span class="vote-name">Plants</span><span class="vote-count" id="vote-count-plants">–</span></span><span class="vote-bar" aria-hidden="true"><span id="vote-bar-plants"></span></span></button></div><p class="vote-total" id="vote-total" role="status" aria-live="polite">Loading the votes…</p><p class="vote-note" id="vote-note"></p></fieldset>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="experiences" class="catalogue-section wrap" aria-labelledby="experiences-title">
+      <div class="section-heading"><div><p class="eyebrow">THE CONSIDERED COLLECTION</p><h2 id="experiences-title">Find their favourite afternoon.</h2><p class="vote-callout"><span class="icon" data-icon="heart"></span><span>Vote for your favourite gifts. Tap <strong>Vote</strong> on as many as you like; the favourites rise to “Leading the vote” below.</span></p></div><div class="catalogue-tools"><label for="sort-select" class="sr-only">Sort experiences</label><select id="sort-select"><option value="recommended">Our order</option><option value="price">Price: low to high</option><option value="duration">Longest first</option></select></div></div>
+      <div class="catalogue-subheading"><p id="catalogue-count" aria-live="polite">Thoughtful experiences from £40</p><label class="over-budget-toggle"><input type="checkbox" id="unlocked-only"> Within the estimated pool</label></div>
+      <div class="experience-grid" id="experience-grid"></div>
+      <p class="price-note"><span class="icon" data-icon="check"></span>Totals are for Alex, using a digital voucher. Travel and optional delivery are extra.</p>
+      <details id="more-gifts" class="more-gifts">
+        <summary><span><span class="eyebrow">ONLY IF YOU’D LIKE</span><span class="more-gifts-title">Explore a few more ideas</span></span><span class="more-gifts-summary-meta"><span>All under £125</span><span id="more-gifts-count"></span><span class="more-gifts-toggle" aria-hidden="true">+</span></span></summary>
+        <div class="more-gifts-content">
+          <p id="more-gifts-note" class="section-description">A few optional extras, if the pool grows. A smaller gift is already a lovely gift.</p>
+          <div id="more-experience-grid" class="experience-grid"></div>
+          <div id="more-recommendations" class="recommendations"></div>
+          <div class="possible-section" id="possible-section" hidden><div class="possible-heading"><div><p class="eyebrow">A FEW MORE POSSIBILITIES</p><h3>With around £10 each</h3></div><span class="possible-pill">Headcount estimate</span></div><p class="section-description" id="possible-note">A rough guide based on who has joined. Actual contributions can be arranged privately before buying.</p><div class="recommendations possible-recommendations" id="possible-recommendations"></div></div>
+        </div>
+      </details>
+    </section>
+
+    <section id="most-loved" class="loved-section wrap" aria-labelledby="loved-title">
+      <h2 id="loved-title">Leading the vote, within the pool.</h2>
+      <p class="loved-note" id="loved-note" aria-live="polite">Loading everyone’s votes…</p>
+      <ol class="loved-list" id="loved-list"></ol>
+    </section>
+
+    <section class="good-to-know wrap" aria-labelledby="good-title"><div><span class="icon" data-icon="gift"></span><h2 id="good-title">Give the possibility.<br>Let them choose the day.</h2></div><div><p>Every experience in this edit has a gift-voucher option. Your friend can choose an available date, and we’ll show you exactly what to select.</p><p class="small">Pairings are two separate gifts, booked independently.</p></div></section>
+  </main>
+
+  <footer class="site-footer wrap"><div><a class="brand footer-brand" href="#">Leaf <i>&</i> Latte</a><p>A considered little collection of Riverton experiences.</p></div><div class="footer-meta"><p>Provider information checked 1 January 2027 (EXAMPLE – replace).</p><p>Prices and available dates can change.</p><button type="button" class="text-button" id="open-sources">Sources & photography</button></div></footer>
+
+  <dialog id="birthday-dialog" class="birthday-dialog" aria-labelledby="birthday-dialog-title" aria-describedby="birthday-dialog-description">
+    <div class="birthday-dialog-heading"><div><p class="eyebrow">WITH LOVE, FROM ALL OF US</p><h2 id="birthday-dialog-title">Happy birthday, Alex.</h2></div><button type="button" class="birthday-dialog-close" aria-label="Close birthday illustration"><span aria-hidden="true">×</span></button></div>
+    <div class="birthday-dialog-toolbar"><p id="birthday-dialog-description">A placeholder cover. Replace it with your own clay picture.</p><button type="button" class="button secondary" id="birthday-zoom" aria-pressed="false" aria-controls="birthday-art-viewport">Zoom in</button></div>
+    <div id="birthday-art-viewport" class="birthday-art-viewport" tabindex="0" aria-label="Birthday illustration. When zoomed in, scroll to explore everyone."><img src="assets/example-cover.svg" width="1536" height="1024" alt="Placeholder clay characters in party hats with cakes, in five columns" loading="lazy"></div>
+    <p class="birthday-dialog-help" id="birthday-zoom-help" aria-live="polite">Use Zoom in to see the little details.</p>
+  </dialog>
+  <dialog id="detail-dialog" class="detail-dialog"><div id="dialog-content"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript wrap">Please enable JavaScript to sign the card and join the birthday gift pool. You can browse gift vouchers directly at <a href="https://example.com/coffee-taster/gift-voucher">Example Coffee School (EXAMPLE – replace)</a> and <a href="https://example.com/plants-terrarium/gift-voucher">Example Plant Studio (EXAMPLE – replace)</a>.</div></noscript>
+  <script type="module" src="app.js"></script>
+  <script type="module" src="birthday.js"></script>
+  <script type="module" src="doors.js"></script>
+  <script type="module" src="motion-hero.js"></script>
+  <script type="module" src="motion-card.js"></script>
+  <script type="module" src="motion-gift.js"></script>
+  <script src="motion-extra.js"></script>
+  <script src="fairy_cursor.js"></script>
+  <script src="sparkle_trail.js"></script>
+  <script src="clay-balloon.js"></script>
+  <script src="secret_word.js"></script>
+</body>
+</html>

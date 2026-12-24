@@ -1,0 +1,36 @@
+/* motion-extra: vote-button hop and candle glow. Added 2026-11-23 on top of the original design. */
+
+/* The vote bar slides to its new share instead of jumping. */
+.vote-bar > span { transition: transform 320ms cubic-bezier(0.23, 1, 0.32, 1); }
+
+/* One small clay token that floats up from a vote. */
+.mx-token {
+  position: fixed; z-index: 60; width: 22px; height: 22px; pointer-events: none;
+  border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #fff6ec 0%, var(--mx-c, #c98a6b) 55%, color-mix(in srgb, var(--mx-c, #c98a6b) 70%, #5b3b2c) 100%);
+  box-shadow: 0 3px 6px rgba(106, 84, 62, 0.22);
+}
+.mx-token svg { width: 12px; height: 12px; fill: none; stroke: #fffaf3; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Candle flames on the portrait: warm glows that flicker, each at its own pace. */
+.mx-flames { position: absolute; inset: 0; pointer-events: none; }
+.mx-flame {
+  position: absolute; width: 7%; aspect-ratio: 0.8; translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 214, 140, 0.75), rgba(255, 170, 80, 0.28) 55%, rgba(255, 170, 80, 0) 100%);
+  mix-blend-mode: screen;
+  transform-origin: 50% 80%;
+  animation: mx-flicker var(--dur, 2s) ease-in-out var(--delay, 0s) infinite;
+}
+@keyframes mx-flicker {
+  0%, 100% { opacity: 0.55; transform: scale(1, 1); }
+  22% { opacity: 0.95; transform: scale(1.08, 1.16); }
+  41% { opacity: 0.7; transform: scale(0.96, 1.02); }
+  63% { opacity: 1; transform: scale(1.05, 1.2); }
+  82% { opacity: 0.62; transform: scale(0.98, 0.98); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vote-bar > span { transition: none; }
+  .mx-flames { display: none; }
+}

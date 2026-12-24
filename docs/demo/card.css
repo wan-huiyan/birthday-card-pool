@@ -1,0 +1,357 @@
+/* The card leads: sign first, then the gift. Same paper, forest, clay and rose palette. */
+::selection{background:#ecd6cf;color:var(--ink)}
+textarea{font:inherit}
+.f-caveat{--hand:'Caveat',cursive;--hand-size:1.32;--hand-weight:600}
+.f-gaegu{--hand:'Gaegu',cursive;--hand-size:1.2;--hand-weight:700}
+.f-patrick{--hand:'Patrick Hand',cursive;--hand-size:1.08;--hand-weight:400}
+.f-sniglet{--hand:'Sniglet',cursive;--hand-size:.98;--hand-weight:400}
+.f-pacifico{--hand:'Pacifico',cursive;--hand-size:.9;--hand-weight:400}
+.f-gamja{--hand:'Gamja Flower',cursive;--hand-size:1.24;--hand-weight:400}
+.f-melody{--hand:'Hi Melody',cursive;--hand-size:1.3;--hand-weight:400}
+.f-story{--hand:'Poor Story',cursive;--hand-size:1.16;--hand-weight:400}
+.f-gochi{--hand:'Gochi Hand',cursive;--hand-size:1.1;--hand-weight:400}
+.f-stack{--hand:'Short Stack',cursive;--hand-size:.94;--hand-weight:400}
+
+.card-section{padding-top:10px;scroll-margin-top:25px}
+.card-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.card-heading h2{font-size:clamp(2.4rem,4.2vw,3.4rem);line-height:1.02;letter-spacing:-.03em;color:#40513f}
+.card-heading-note{display:flex;flex-direction:column;align-items:end;gap:4px;font-size:.92rem;color:var(--forest);font-weight:600;text-align:right}
+.card-heading-note .pool-sync{font-weight:400}
+
+
+.card-open{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,380px);gap:34px;align-items:start;margin-top:38px}
+.card-inside{min-width:0}
+.sheet-hint{font-size:.86rem;color:var(--muted);margin-bottom:12px}
+.card-sheet-scroll{border-radius:18px}
+.card-sheet{position:relative;container-type:inline-size;aspect-ratio:100/64;background:#fffcf7;border:1px solid #ebe1d2;border-radius:18px;box-shadow:0 1px 2px #6a543e0a,0 14px 34px -18px #6a543e30;overflow:hidden;
+  background-image:radial-gradient(circle at 1px 1px,#efe5d6 1px,transparent 1.4px);background-size:22px 22px}
+.card-inside-title{position:absolute;left:0;right:0;top:3.4cqw;font-size:5.2cqw;line-height:1.05;letter-spacing:-.025em;text-align:center;color:#40513f;pointer-events:none}
+.card-inside-title em{color:var(--birthday-rose)}
+.signatures{position:absolute;inset:0}
+.signatures-empty{position:absolute;left:10%;right:10%;top:44%;text-align:center;font-family:var(--serif);font-style:italic;font-size:clamp(1rem,2.4cqw,1.4rem);color:#8b8274}
+.sheet-scroll-hint{display:none}
+
+/* One note, written straight on the paper. Sizes are in card widths so every screen shows the same card. */
+.signature{position:absolute;width:max-content;max-width:30cqw;min-width:12cqw;padding:1.2cqw 1.4cqw;font-family:var(--hand);font-weight:var(--hand-weight);color:var(--ink);transform:rotate(var(--rot,0deg));transform-origin:30% 40%;border-radius:1.2cqw}
+.signature-message{font-size:calc(2.15cqw * var(--hand-size));line-height:1.28;white-space:pre-line;overflow-wrap:anywhere}
+.signature-message.is-placeholder{opacity:.45}
+.signature-name{display:flex;align-items:center;gap:.8cqw;margin-top:.7cqw;font-size:calc(1.75cqw * var(--hand-size));line-height:1.2;overflow-wrap:anywhere}
+.signature-you{font-family:var(--sans);font-size:max(.62rem,1cqw);font-weight:600;letter-spacing:.03em;color:#5f7351;background:#e8eedf;border-radius:20px;padding:.15em .7em;white-space:nowrap}
+.ink{-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* Highlighter: dark-tinted words over a translucent marker stroke. */
+.t-marker .ink{color:color-mix(in srgb,var(--ink) 62%,#1d1a17);background:linear-gradient(176deg,transparent 30%,color-mix(in srgb,var(--ink) 34%,transparent) 31% 84%,transparent 86%);padding:0 .18em;border-radius:.3em .1em .35em .15em}
+/* Cotton: soft white puffs, edged in the chosen colour. */
+.t-cotton .ink{color:color-mix(in srgb,var(--ink) 16%,#fff);font-weight:700;padding:.08em .12em;
+  text-shadow:.035em 0 0 color-mix(in srgb,var(--ink) 62%,#fff),-.035em 0 0 color-mix(in srgb,var(--ink) 62%,#fff),0 .035em 0 color-mix(in srgb,var(--ink) 62%,#fff),0 -.035em 0 color-mix(in srgb,var(--ink) 62%,#fff),.025em .025em 0 color-mix(in srgb,var(--ink) 62%,#fff),-.025em -.025em 0 color-mix(in srgb,var(--ink) 62%,#fff),0 0 .09em color-mix(in srgb,var(--ink) 70%,transparent),0 .05em .07em #5a463a40;
+  -webkit-mask-image:radial-gradient(circle at 30% 40%,#000 0 55%,#000d 56% 100%);mask-image:radial-gradient(circle at 30% 40%,#000 0 55%,#000d 56% 100%);-webkit-mask-size:.32em .32em;mask-size:.32em .32em}
+/* Paper strips: each word cut from coloured paper and stuck on. */
+.t-paper .ink{filter:drop-shadow(0 .05em .05em #5a463a40)}
+.strip{display:inline-block;margin:.06em .02em;padding:.03em .24em .07em;background:color-mix(in srgb,var(--ink) 20%,#fffaf0);color:color-mix(in srgb,var(--ink) 78%,#1d1a17);transform:rotate(-1.6deg);
+  clip-path:polygon(0 6%,9% 0,24% 5%,41% 1%,58% 6%,76% 0,92% 5%,100% 2%,98% 48%,100% 97%,84% 100%,63% 94%,45% 100%,26% 95%,10% 100%,0 96%,2% 50%)}
+.strip:nth-child(even){transform:rotate(1.3deg);background:color-mix(in srgb,var(--ink) 30%,#fffaf0)}
+.strip:nth-child(3n){transform:rotate(-.4deg) translateY(.04em)}
+/* Doodles: tiny hand-drawn things between the words. */
+.doodle{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.16em;color:var(--ink)}
+.doodle svg{width:100%;height:100%;display:block}
+.t-doodle .doodle:nth-of-type(odd){transform:rotate(-8deg)}
+.t-doodle .doodle:nth-of-type(even){transform:rotate(7deg)}
+.spark{position:absolute;width:2.3cqw;height:2.3cqw;color:var(--ink);pointer-events:none}
+.spark svg{width:100%;height:100%;fill:currentColor}
+.spark.s1{top:-1.2cqw;right:1cqw}
+.spark.s2{bottom:-.6cqw;left:-1cqw;width:1.6cqw;height:1.6cqw;color:var(--spark-2,#e2b33c)}
+.spark.s3{top:40%;right:-1.6cqw;width:1.4cqw;height:1.4cqw;color:var(--spark-2,#e2b33c)}
+.sp-hearts{--spark-2:#e98aa6}
+.sp-flowers{--spark-2:#f0a9c0}
+.sp-flowers .spark-centre{fill:#f7d774}
+.sp-bubbles{--spark-2:#7cb7e0}
+.sp-outlinehearts{--spark-2:#e98aa6}
+.sp-rainbowhearts .s1{color:#e8608a}.sp-rainbowhearts .s2{color:#f0b93e}.sp-rainbowhearts .s3{color:#6aa9dc}
+.sp-twinklehearts{--spark-2:#e98aa6}.sp-twinklehearts .spark-centre{fill:#f0c24b}
+.sp-heartballoons{--spark-2:#f19ab4}
+.sp-heartballoons .spark{width:2.8cqw;height:2.8cqw}
+.sp-confetti .spark{width:2.6cqw;height:2.6cqw}
+@media(prefers-reduced-motion:no-preference){
+  .spark{animation:twinkle 2.4s cubic-bezier(.16,1,.3,1) infinite}
+  .spark.s2{animation-delay:.8s}.spark.s3{animation-delay:1.5s}
+  @keyframes twinkle{0%,100%{transform:scale(1) rotate(0);opacity:1}45%{transform:scale(.55) rotate(25deg);opacity:.55}}
+  .sp-hearts .spark,.sp-bubbles .spark,.sp-outlinehearts .spark,.sp-rainbowhearts .spark,.sp-heartballoons .spark{animation-name:bob}
+  .sp-heartballoons .spark{animation-duration:3.4s}
+  .sp-flowers .spark{animation:spin 9s linear infinite}
+  .sp-confetti .spark{animation-name:flutter}
+  @keyframes bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-22%) scale(1.08)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes flutter{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg) translateY(-12%)}}
+}
+/* Your own note while you write it: it can be picked up and moved. */
+.signature.is-draft{outline:1.5px dashed color-mix(in srgb,var(--ink) 55%,transparent);outline-offset:.4cqw;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;background:#fffcf7cc;z-index:2}
+.signature.is-draft:focus-visible{outline:2px solid var(--ink)}
+.signature.is-dragging{cursor:grabbing;box-shadow:0 1.6cqw 3cqw -1.2cqw #6a543e55;transform:rotate(var(--rot,0deg)) scale(1.03)}
+.drag-tag{position:absolute;top:-2.6cqw;left:1cqw;font-family:var(--sans);font-size:max(.62rem,1.05cqw);font-weight:600;color:#fff;background:var(--ink);border-radius:20px;padding:.2em .75em;white-space:nowrap}
+
+.sign-panel{position:sticky;top:20px;background:#f5f6f0;border:1px solid #e1e5d9;border-radius:14px;padding:24px}
+.sign-panel h3{font-size:2rem;line-height:1.07;letter-spacing:-.025em}
+.sign-intro{font-size:.92rem;line-height:1.6;color:var(--muted);margin-top:8px}
+#sign-form{margin-top:18px;display:flex;flex-direction:column;gap:15px;scroll-margin-top:30px}
+.pool-field textarea{width:100%;min-height:100px;resize:vertical;border:1px solid #d6ddce;border-radius:6px;padding:10px 12px;background:white;color:var(--ink);font-size:1rem;line-height:1.55}
+.pool-field textarea::placeholder{color:#8c937f;opacity:1}
+.pool-field textarea:focus{border-color:#899b79}
+.pool-field input:disabled,.pool-field textarea:disabled{background:#f1f2ec;color:#7d8577}
+.field-count{align-self:end;font-size:.78rem;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+.style-set legend{font-size:.9rem;font-weight:600;color:var(--forest);margin-bottom:8px}
+.style-set input{position:absolute;opacity:0;width:1px;height:1px}
+.font-options{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
+.font-option{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 4px 6px;border:1px solid #dbe1d3;border-radius:8px;background:white;cursor:pointer;transition:border-color .15s,background .15s}
+.font-sample{font-family:var(--hand);font-weight:var(--hand-weight);font-size:calc(1.05rem * var(--hand-size));line-height:1.3;color:var(--ink)}
+.font-option small{font-size:.72rem;color:var(--muted)}
+.ink-options{display:flex;flex-wrap:wrap;gap:8px}
+.ink-option{cursor:pointer;border-radius:50%}
+.ink-swatch{display:block;width:32px;height:32px;border-radius:50%;background:var(--ink);box-shadow:inset 0 0 0 2px #ffffff55;transition:transform .15s}
+.texture-options{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.texture-option{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px 6px;border:1px solid #dbe1d3;border-radius:8px;background:white;cursor:pointer;transition:border-color .15s,background .15s}
+.texture-sample{font-family:'Caveat',cursive;font-weight:700;font-size:1.45rem;line-height:1.15;color:var(--ink)}
+.texture-option small{font-size:.72rem;color:var(--muted)}
+.sparkle-options{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sparkle-option{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px 6px;border:1px solid #dbe1d3;border-radius:8px;background:white;cursor:pointer;transition:border-color .15s,background .15s}
+.sparkle-option small{font-size:.72rem;color:var(--muted);text-align:center;line-height:1.25}
+.tilt-field{display:grid;grid-template-columns:auto 1fr 3.2em;align-items:center;gap:12px;font-size:.9rem;font-weight:600;color:var(--forest)}
+.tilt-field input{width:100%;accent-color:var(--forest)}
+.tilt-field output{font-weight:400;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.sparkle-sample{position:relative;display:block;width:44px;height:28px;container-type:inline-size}
+.sparkle-sample .spark{width:38cqw;height:38cqw}
+.sparkle-sample .spark.s1{top:4%;right:8%;width:50cqw;height:50cqw}
+.sparkle-sample .spark.s2{bottom:4%;left:6%;width:34cqw;height:34cqw}
+.sparkle-sample .spark.s3{top:auto;bottom:0;right:44%;width:26cqw;height:26cqw}
+.sparkle-none{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border:1.5px dashed #b8c0ae;border-radius:50%}
+.sparkle-option:hover{border-color:#aebb9f}
+.sparkle-option:has(input:checked){border-color:var(--forest);background:#eef2e8;box-shadow:inset 0 0 0 1px var(--forest)}
+.font-option:hover,.texture-option:hover{border-color:#aebb9f}
+.font-option:has(input:checked),.texture-option:has(input:checked){border-color:var(--forest);background:#eef2e8;box-shadow:inset 0 0 0 1px var(--forest)}
+.ink-option:has(input:checked) .ink-swatch{box-shadow:0 0 0 2px #f5f6f0,0 0 0 4px var(--ink);transform:scale(1.04)}
+.font-option:has(input:focus-visible),.texture-option:has(input:focus-visible),.ink-option:has(input:focus-visible),.sparkle-option:has(input:focus-visible){outline:2px solid var(--clay);outline-offset:3px}
+.chip-in{display:flex;gap:11px;align-items:start;padding:13px 14px;background:#edf1e6;border:1px solid #dfe6d6;border-radius:8px;cursor:pointer}
+.chip-in input{margin-top:3px}
+.chip-in strong{display:block;font-size:.93rem;font-weight:600;color:var(--forest);line-height:1.4}
+.chip-in small{display:block;font-size:.82rem;color:#5f6a5b;line-height:1.5;margin-top:3px}
+.sign-panel .pool-submit{margin-top:2px;font-size:.95rem;min-height:50px}
+.sign-panel .pool-form-error{margin-top:0}
+.sign-panel .pool-cancel{margin-top:0}
+.signed-state{margin-top:18px}
+.signed-line{font-size:.95rem;line-height:1.6;color:var(--ink)}
+.signed-line strong{font-weight:600}
+.signed-actions{display:flex;flex-direction:column;align-items:start;gap:12px;margin-top:16px}
+.signed-actions .button{min-height:42px;padding:9px 16px;font-size:.86rem}
+.signed-actions .text-button{font-size:.86rem}
+
+.finder{margin-top:56px}
+.finder-heading h2{margin-top:0}
+.gift-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr);gap:44px;align-items:start}
+.gift-side-title{font-size:1.55rem;line-height:1.15}
+.gift-side-title span{font-family:var(--sans);font-size:.9rem;color:var(--muted)}
+.pool-chips .pool-roster-empty{margin-top:14px}
+.gift-side-cta:empty{display:none}
+.gift-side-cta{margin-top:16px}
+.gift-side-cta .button{min-height:42px;font-size:.86rem;padding:9px 16px}
+.gift-side-cta .text-button{font-size:.9rem}
+.gift-choice{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+
+@media(max-width:1100px){.card-open{gap:24px;grid-template-columns:minmax(0,1fr) minmax(290px,340px)}.gift-layout{gap:30px}}
+@media(max-width:900px){
+  .card-open{grid-template-columns:1fr}
+  .sign-panel{position:static;max-width:620px}
+  .card-sheet-scroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#c5cfbb transparent;padding-bottom:6px}
+  .card-sheet{min-width:640px}
+  .sheet-scroll-hint{display:block;font-size:.8rem;color:var(--muted);margin-top:6px}
+  .gift-layout{grid-template-columns:1fr}
+}
+@media(min-width:661px) and (max-width:900px){.sheet-scroll-hint{display:none}}
+@media(max-width:650px){
+  .card-heading{flex-direction:column;align-items:start;gap:10px}
+  .card-heading-note{align-items:start;text-align:left}
+  .card-open{margin-top:26px}
+  .sign-panel{padding:22px 18px}
+  .sign-panel h3{font-size:1.85rem}
+  .pool-field textarea{font-size:16px}
+  .finder{margin-top:40px}
+}
+@media(prefers-reduced-motion:reduce){.spark{animation:none}}
+
+/* Magic wand: stamped sparkles anywhere on the card. */
+.stamps{position:absolute;inset:0;pointer-events:none;z-index:0}
+.signatures{z-index:1}
+.stamp{position:absolute;width:var(--size);height:var(--size);color:var(--ink);transform:rotate(var(--rot))}
+.stamp svg{width:100%;height:100%;display:block;fill:currentColor}
+.card-sheet.is-wand{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M3 29 19 13' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M3 29 19 13' stroke='%232c4a38' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M24 1.5c.6 3.6 1.8 4.8 5.4 5.4-3.6.6-4.8 1.8-5.4 5.4-.6-3.6-1.8-4.8-5.4-5.4 3.6-.6 4.8-1.8 5.4-5.4Z' fill='%23f0c24b' stroke='%23fff' stroke-width='1.2'/%3E%3C/svg%3E") 3 29,crosshair}
+.card-sheet.is-wand .signature,.card-sheet.is-wand .signature.is-draft{cursor:inherit}
+@media(prefers-reduced-motion:no-preference){
+  .stamp{animation:stamp-glow 3.2s ease-in-out var(--d,0s) infinite}
+  .stamp.is-fresh{animation:stamp-pop .55s cubic-bezier(.16,1,.3,1),stamp-glow 3.2s ease-in-out .55s infinite}
+  @keyframes stamp-glow{0%,100%{opacity:1;transform:rotate(var(--rot)) scale(1)}50%{opacity:.7;transform:rotate(calc(var(--rot) + 12deg)) scale(.86)}}
+  @keyframes stamp-pop{0%{opacity:0;transform:rotate(var(--rot)) scale(.2)}60%{opacity:1;transform:rotate(var(--rot)) scale(1.3)}100%{transform:rotate(var(--rot)) scale(1)}}
+}
+.wand-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.wand-bar>legend{flex-basis:100%}
+.wand-toggle{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 16px 8px 12px;border:1px solid #d9cfa9;border-radius:30px;background:#fffaf0;color:var(--forest);font-size:.9rem;font-weight:600;transition:background .2s,color .2s,border-color .2s}
+.wand-toggle svg{width:22px;height:22px}
+.wand-stick{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.wand-star{fill:#e2b33c}
+.wand-toggle:hover{border-color:#c9b46a}
+.wand-toggle[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff}
+.wand-toggle[aria-pressed=true] .wand-star{fill:#f0c24b}
+.wand-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.wand-kinds{display:flex;flex-wrap:wrap;gap:4px}
+.wand-kind{position:relative;display:grid;place-items:center;width:36px;height:36px;border:1px solid #dbe1d3;border-radius:8px;background:white;cursor:pointer;color:var(--ink)}
+.wand-kind input{position:absolute;opacity:0;width:1px;height:1px}
+.wand-kind-icon{width:20px;height:20px}
+.wand-kind-icon svg{width:100%;height:100%;fill:currentColor}
+.wand-kind:has(input:checked){border-color:var(--forest);background:#eef2e8;box-shadow:inset 0 0 0 1px var(--forest)}
+.wand-kind:has(input:focus-visible){outline:2px solid var(--clay);outline-offset:2px}
+.wand-actions{display:flex;align-items:center;gap:14px;font-size:.85rem}
+.wand-actions .text-button{font-size:.85rem}
+.wand-actions .text-button:disabled{opacity:.45}
+.wand-count{color:var(--muted);font-variant-numeric:tabular-nums}
+.wand-help{flex-basis:100%;font-size:.84rem;color:var(--muted)}
+.wand-help:empty{display:none}
+@media(prefers-reduced-motion:reduce){.stamp{animation:none}}
+
+/* Card doors: the clay cover is the front of the card, split at --seam (doors.js puts it in the gap between the 3rd and 4th photo columns, so no face is cut, whatever the crop). Opens once per visit. */
+.card-stage{--seam:60%;--door-ease:cubic-bezier(0.77,0,0.175,1);--door-time:900ms;position:relative;perspective:1800px}
+.card-doors{position:absolute;inset:0;z-index:5;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:18px;transform-style:preserve-3d}
+.card-doors:focus-visible{outline:3px solid var(--forest);outline-offset:4px}
+.card-door{position:absolute;top:0;bottom:0;overflow:hidden;backface-visibility:hidden;background:#f1e6d6;border:1px solid #e6dccb;
+  transition:transform var(--door-time) var(--door-ease),opacity 260ms ease-out calc(var(--door-time) - 300ms);box-shadow:0 18px 40px -16px #6a543e45}
+.door-left{left:0;width:var(--seam);transform-origin:left center;border-radius:18px 4px 4px 18px}
+.door-right{right:0;width:calc(100% - var(--seam));transform-origin:right center;border-radius:4px 18px 18px 4px;transition-delay:60ms,calc(var(--door-time) - 240ms)}
+.door-art{position:absolute;top:var(--img-y,0);left:var(--img-x,0);width:var(--img-w,100%);height:var(--img-h,100%);background:url(assets/example-cover.svg) center/100% 100% no-repeat #f1eee5}
+.door-right .door-art{left:calc(var(--img-x,0px) - var(--seam))}
+.door-left::after,.door-right::after{content:"";position:absolute;top:0;bottom:0;width:18px;pointer-events:none}
+.door-left::after{right:0;background:linear-gradient(90deg,transparent,#3a2a1c24)}
+.door-right::after{left:0;background:linear-gradient(270deg,transparent,#3a2a1c24)}
+.door-handle{position:absolute;top:50%;width:9px;height:64px;margin-top:-32px;border-radius:9px;background:linear-gradient(90deg,#8a5a3c,#6e4529 60%,#5b3820);box-shadow:0 3px 6px #2a1a0e55,inset 1px 0 0 #b07a55}
+.door-left .door-handle{right:12px}.door-right .door-handle{left:12px}
+.door-tag{position:absolute;left:var(--seam);bottom:18px;transform:translateX(-50%);padding:7px 16px;border-radius:99px;background:#fffcf6;color:var(--forest);font:600 .86rem/1 var(--sans);box-shadow:0 4px 14px -4px #3a2a1c55;transition:opacity 200ms ease-out;white-space:nowrap}
+.card-stage.is-closed .card-sheet-scroll{visibility:hidden}
+.card-stage.is-open .card-doors{pointer-events:none}
+.card-stage.is-open .door-left{transform:rotateY(-100deg);opacity:0}
+.card-stage.is-open .door-right{transform:rotateY(100deg);opacity:0}
+.card-stage.is-open .door-tag{opacity:0}
+.card-stage.is-closing .card-sheet-scroll{visibility:visible}
+@media(hover:hover) and (pointer:fine){
+  .card-stage.is-closed .card-doors:hover .door-left{transform:rotateY(-7deg)}
+  .card-stage.is-closed .card-doors:hover .door-right{transform:rotateY(7deg)}
+  .card-stage.is-closed .card-door{transition-duration:400ms,260ms;transition-timing-function:cubic-bezier(0.23,1,0.32,1),ease-out}
+}
+.card-stage-note{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:.84rem}
+@media(max-width:900px){.card-doors,.door-left,.door-right{border-radius:12px}}
+@media(prefers-reduced-motion:reduce){
+  .card-door{transition:opacity 200ms ease-out}
+  .door-right{transition-delay:0ms}
+  .card-stage.is-open .door-left,.card-stage.is-open .door-right{transform:none}
+  .card-stage.is-closed .card-doors:hover .card-door{transform:none}
+}
+.card-stage.is-closed + .sheet-scroll-hint{visibility:hidden}
+
+/* Shared vote: "What would they love?" (multiple choice, totals visible to everyone). */
+.vote-hint{font-size:.875rem;color:var(--muted);margin:2px 0 12px}
+.vote-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vote-option{display:flex;flex-direction:column;gap:9px;min-height:64px;padding:11px 13px 12px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);text-align:left;transition:border-color .2s,background .2s}
+.vote-option:not(:disabled):hover{border-color:#bbc6b5;background:var(--soft)}
+.vote-option:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.vote-option:disabled{cursor:default}
+.vote-option[aria-pressed=true]{border-color:var(--forest);background:#eef2e8;box-shadow:inset 0 0 0 1px var(--forest)}
+.vote-option-top{display:flex;align-items:center;gap:7px;width:100%;font-size:.92rem;font-weight:600;color:var(--forest)}
+.vote-option-top .icon{width:17px;height:17px}
+.vote-name{flex:1}
+.vote-count{font-variant-numeric:tabular-nums;color:var(--ink)}
+.vote-option[aria-pressed=true] .vote-name::after{content:" · yours";font-weight:400;font-size:.8rem;color:var(--muted)}
+.vote-bar{display:block;width:100%;height:6px;border-radius:6px;background:var(--sage);overflow:hidden}
+.vote-bar span{display:block;height:100%;background:var(--clay);border-radius:6px;transform:scaleX(0);transform-origin:left center}
+@media(prefers-reduced-motion:no-preference){.vote-bar span{transition:transform .5s cubic-bezier(.16,1,.3,1)}}
+.vote-total{margin-top:12px;font-size:.9rem;font-weight:600;color:var(--forest)}
+.vote-note{margin-top:4px;font-size:.84rem;color:var(--muted);line-height:1.5}
+.vote-note:empty{display:none}
+
+/* Heart buttons show everyone's total; pressed = yours. */
+.heart-button.has-count{width:auto;min-width:44px;gap:5px;padding:0 12px;border-radius:30px}
+.heart-button .heart-count{font-size:.875rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.pick-actions .heart-button.has-count{width:auto;min-width:48px;border-radius:7px}
+.experience-image>.heart-button.has-count{min-height:44px;height:44px}
+/* Each gift's heart is the vote: a labelled pill, "Vote" / "Voted", with everyone's total after a divider. */
+.heart-button .vote-label{font-size:.875rem;font-weight:600;line-height:1}
+.heart-button.has-count .heart-count{padding-left:8px;margin-left:3px;border-left:1px solid currentColor;border-left-color:color-mix(in srgb,currentColor 30%,transparent)}
+.experience-image>.heart-button.has-count{padding:0 14px 0 12px;gap:6px;background:#fffffff7;box-shadow:0 4px 12px #4a3a2c1f;border-color:#e2d7c8}
+.experience-image>.heart-button.has-count:hover{background:var(--sage)}
+.experience-image>.heart-button[aria-pressed=true]{background:#f6e9e4;border-color:#dcbba9}
+.vote-callout{display:flex;align-items:flex-start;gap:8px;margin-top:10px;font-size:.95rem;line-height:1.5;color:var(--ink);max-width:640px}
+.vote-callout .icon{width:18px;height:18px;flex:none;margin-top:3px;color:var(--clay)}
+
+/* Leading the vote (gifts with the most votes that fit the pool). */
+.loved-section{margin-top:56px;padding:30px 36px 32px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius)}
+.loved-section h2{font-size:2.4rem;line-height:1.12;letter-spacing:-.02em}
+.loved-note{margin-top:8px;font-size:.92rem;color:var(--muted);max-width:640px}
+.loved-list{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.loved-list:empty{display:none}
+.loved-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;align-items:center;gap:14px;padding:12px 14px 12px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.loved-rank{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--clay-light);color:var(--clay);font-family:var(--serif);font-size:1.25rem;line-height:1}
+.loved-main{display:flex;flex-direction:column;min-width:0}
+.loved-main strong{font-family:var(--serif);font-weight:400;font-size:1.35rem;line-height:1.2;color:var(--ink)}
+.loved-main span{font-size:.84rem;color:var(--muted)}
+.loved-hearts{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:var(--clay);font-variant-numeric:tabular-nums}
+.loved-hearts .icon{width:17px;height:17px}
+.loved-hearts svg{fill:var(--clay);stroke:var(--clay)}
+.loved-price{font-family:var(--serif);font-size:1.5rem;color:var(--forest);font-variant-numeric:tabular-nums}
+.loved-item .button{min-height:42px;padding:8px 18px;font-size:.86rem}
+@media(max-width:650px){
+  .vote-options{grid-template-columns:1fr 1fr}
+  .vote-option[aria-pressed=true] .vote-name::after{content:none}
+  .loved-section{padding:23px 18px;margin-top:38px}
+  .loved-section h2{font-size:2rem}
+  .loved-item{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"rank main main main" "rank hearts price button";gap:6px 12px}
+  .loved-rank{grid-area:rank;align-self:start}
+  .loved-main{grid-area:main}
+  .loved-price{grid-area:price;text-align:right;font-size:1.3rem}
+  .loved-hearts{grid-area:hearts}
+  .loved-item .button{grid-area:button;justify-self:end}
+}
+
+/* Fairy wand cursor (cute.js) replaces the plain wand cursor on the card while the wand tool is on. */
+html.stp-wand .card-sheet.is-wand{cursor:var(--stp-wand)}
+/* Sparkle-trail colours (sparkle_trail.js reads these): the page's cake pinks, candle gold, clay and sage. */
+:root{--stp-c1:#d9738f;--stp-c2:#e3b23c;--stp-c3:#9c614b;--stp-c4:#8aa98a;--stp-c5:#f0a6b8;--stp-c6:#c98a3a}
+
+/* Clay wand cursor (fairy_cursor.js keeps a page-set --stp-wand / --stp-wand-link): a rolled terracotta clay handle with coil
+   rings, a sage collar and a chubby pressed gold clay star; over clickable things
+   it gets a soft pink halo and glints. Hotspot = the star's centre (27,12). */
+:root{--stp-wand:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22pinched-chandle%22%20x1%3D%220%22%20y1%3D%22-3.3%22%20x2%3D%220%22%20y2%3D%223.3%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23e8b097%22%2F%3E%3Cstop%20offset%3D%22.35%22%20stop-color%3D%22%23c98668%22%2F%3E%3Cstop%20offset%3D%22.75%22%20stop-color%3D%22%23a8664c%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23844733%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22pinched-cstar%22%20cx%3D%2238%25%22%20cy%3D%2232%25%22%20r%3D%2275%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff2c4%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23f4c757%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d6982a%22%2F%3E%3C%2FradialGradient%3E%3Cfilter%20id%3D%22pinched-cgrain%22%20x%3D%22-15%25%22%20y%3D%22-15%25%22%20width%3D%22130%25%22%20height%3D%22130%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.9%22%20numOctaves%3D%221%22%20seed%3D%224%22%20result%3D%22n%22%2F%3E%3CfeDiffuseLighting%20in%3D%22n%22%20surfaceScale%3D%221.1%22%20diffuseConstant%3D%221.05%22%20lighting-color%3D%22%23fff%22%20result%3D%22l%22%3E%3CfeDistantLight%20azimuth%3D%22225%22%20elevation%3D%2262%22%2F%3E%3C%2FfeDiffuseLighting%3E%3CfeComposite%20in%3D%22SourceGraphic%22%20in2%3D%22l%22%20operator%3D%22arithmetic%22%20k1%3D%22.4%22%20k2%3D%22.62%22%20k3%3D%220%22%20k4%3D%220%22%20result%3D%22t%22%2F%3E%3CfeComposite%20in%3D%22t%22%20in2%3D%22SourceGraphic%22%20operator%3D%22in%22%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%22pinched-cblur%22%20x%3D%22-50%25%22%20y%3D%22-50%25%22%20width%3D%22200%25%22%20height%3D%22200%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%221.6%22%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%22pinched-csoft%22%20x%3D%22-50%25%22%20y%3D%22-50%25%22%20width%3D%22200%25%22%20height%3D%22200%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%22.45%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3C%21--%20rolled%20clay%20log%20handle%20with%20coil%20rings%20--%3E%3Cg%20transform%3D%22translate%285.6%2034.4%29%20rotate%28-45%29%22%3E%3Crect%20x%3D%22-.6%22%20y%3D%22-2.6%22%20width%3D%2223%22%20height%3D%226.6%22%20rx%3D%223.3%22%20fill%3D%22%23844733%22%20opacity%3D%22.22%22%20transform%3D%22translate%28.6%201%29%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22-3.3%22%20width%3D%2221.6%22%20height%3D%226.6%22%20rx%3D%223.3%22%20fill%3D%22url%28%23pinched-chandle%29%22%20stroke%3D%22%237a3f2c%22%20stroke-width%3D%22.55%22%20filter%3D%22url%28%23pinched-cgrain%29%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M5.2-3.1c1.3%202%201.3%204.2%200%206.2%22%20stroke%3D%22%237a3f2c%22%20stroke-width%3D%22.7%22%20opacity%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M6.2-2.9c1.1%201.9%201.1%203.9%200%205.8%22%20stroke%3D%22%23f1c7b2%22%20stroke-width%3D%22.55%22%20opacity%3D%22.75%22%2F%3E%3Cpath%20d%3D%22M10.4-3.2c1.3%202%201.3%204.3%200%206.3%22%20stroke%3D%22%237a3f2c%22%20stroke-width%3D%22.7%22%20opacity%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M11.4-3c1.1%201.9%201.1%204%200%205.9%22%20stroke%3D%22%23f1c7b2%22%20stroke-width%3D%22.55%22%20opacity%3D%22.75%22%2F%3E%3Cpath%20d%3D%22M15.6-3.1c1.3%202%201.3%204.2%200%206.2%22%20stroke%3D%22%237a3f2c%22%20stroke-width%3D%22.7%22%20opacity%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M16.6-2.9c1.1%201.9%201.1%203.9%200%205.8%22%20stroke%3D%22%23f1c7b2%22%20stroke-width%3D%22.55%22%20opacity%3D%22.75%22%2F%3E%3Cpath%20d%3D%22M1.8-1.9H19%22%20stroke%3D%22%23f6dccd%22%20stroke-width%3D%22.7%22%20opacity%3D%22.3%22%20stroke-dasharray%3D%222.2%203%22%2F%3E%3C%2Fg%3E%3C%21--%20sage%20collar%20where%20the%20star%20is%20pressed%20on%20--%3E%3Crect%20x%3D%2219%22%20y%3D%22-3.9%22%20width%3D%223.4%22%20height%3D%227.8%22%20rx%3D%221.7%22%20fill%3D%22%238fae7c%22%20stroke%3D%22%23557650%22%20stroke-width%3D%22.5%22%2F%3E%3Cpath%20d%3D%22M19.9-3.1v4%22%20stroke%3D%22%23d3e3c7%22%20stroke-width%3D%22.6%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.8%22%2F%3E%3C%2Fg%3E%3C%21--%20squished%20clay%20star%2C%20centre%20exactly%20%2827%2C12%29%20--%3E%3Cg%20transform%3D%22translate%2827%2012%29%20scale%281.0%29%22%3E%3Cpath%20d%3D%22M-1.17%20-7.82%20L2.16%20-3.82%20L7.25%20-3.32%20L4.53%200.75%20L6.01%205.85%20L0.64%204.28%20L-3.83%206.76%20L-4.13%201.90%20L-8.36%20-1.38%20L-3.20%20-3.11Z%22%20fill%3D%22%23844733%22%20opacity%3D%22.22%22%20stroke%3D%22%23844733%22%20stroke-width%3D%222.6%22%20stroke-linejoin%3D%22round%22%20transform%3D%22translate%28.7%201%29%22%2F%3E%3Cpath%20d%3D%22M-1.17%20-7.82%20L2.16%20-3.82%20L7.25%20-3.32%20L4.53%200.75%20L6.01%205.85%20L0.64%204.28%20L-3.83%206.76%20L-4.13%201.90%20L-8.36%20-1.38%20L-3.20%20-3.11Z%22%20fill%3D%22%23b97a18%22%20stroke%3D%22%23b97a18%22%20stroke-width%3D%223.3%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M-1.17%20-7.82%20L2.16%20-3.82%20L7.25%20-3.32%20L4.53%200.75%20L6.01%205.85%20L0.64%204.28%20L-3.83%206.76%20L-4.13%201.90%20L-8.36%20-1.38%20L-3.20%20-3.11Z%22%20fill%3D%22url%28%23pinched-cstar%29%22%20stroke%3D%22url%28%23pinched-cstar%29%22%20stroke-width%3D%222.3%22%20stroke-linejoin%3D%22round%22%20filter%3D%22url%28%23pinched-cgrain%29%22%2F%3E%3C%21--%20thumb-press%20dent%20in%20the%20middle%20--%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22.2%22%20rx%3D%222.9%22%20ry%3D%222.4%22%20fill%3D%22%23c98a1c%22%20opacity%3D%22.5%22%20filter%3D%22url%28%23pinched-csoft%29%22%2F%3E%3Cellipse%20cx%3D%22.5%22%20cy%3D%22.8%22%20rx%3D%222.3%22%20ry%3D%221.8%22%20fill%3D%22%23fbe08f%22%20opacity%3D%22.85%22%20filter%3D%22url%28%23pinched-csoft%29%22%2F%3E%3Cpath%20d%3D%22M-1.6%20.4c.6-1%202.2-1.2%203-.2%22%20stroke%3D%22%23fff4cf%22%20stroke-width%3D%22.4%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%20opacity%3D%22.7%22%2F%3E%3C%21--%20soft%20pressed-edge%20light%20and%20matte%20highlight%20--%3E%3Cpath%20d%3D%22M-5.6-2.6C-4.4-3.4-3.3-4%20-2.4-6.4%22%20stroke%3D%22%23fff6d8%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%20opacity%3D%22.85%22%2F%3E%3Cpath%20d%3D%22M4.6%204.6c-.4%201-1.2%201.8-2%202.2%22%20stroke%3D%22%23a86f12%22%20stroke-width%3D%22.7%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%20opacity%3D%22.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 27 12, auto;--stp-wand-link:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22pinched-chandle%22%20x1%3D%220%22%20y1%3D%22-3.3%22%20x2%3D%220%22%20y2%3D%223.3%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23e8b097%22%2F%3E%3Cstop%20offset%3D%22.35%22%20stop-color%3D%22%23c98668%22%2F%3E%3Cstop%20offset%3D%22.75%22%20stop-color%3D%22%23a8664c%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23844733%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22pinched-cstar%22%20cx%3D%2238%25%22%20cy%3D%2232%25%22%20r%3D%2275%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff2c4%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23f4c757%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d6982a%22%2F%3E%3C%2FradialGradient%3E%3Cfilter%20id%3D%22pinched-cgrain%22%20x%3D%22-15%25%22%20y%3D%22-15%25%22%20width%3D%22130%25%22%20height%3D%22130%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.9%22%20numOctaves%3D%221%22%20seed%3D%224%22%20result%3D%22n%22%2F%3E%3CfeDiffuseLighting%20in%3D%22n%22%20surfaceScale%3D%221.1%22%20diffuseConstant%3D%221.05%22%20lighting-color%3D%22%23fff%22%20result%3D%22l%22%3E%3CfeDistantLight%20azimuth%3D%22225%22%20elevation%3D%2262%22%2F%3E%3C%2FfeDiffuseLighting%3E%3CfeComposite%20in%3D%22SourceGraphic%22%20in2%3D%22l%22%20operator%3D%22arithmetic%22%20k1%3D%22.4%22%20k2%3D%22.62%22%20k3%3D%220%22%20k4%3D%220%22%20result%3D%22t%22%2F%3E%3CfeComposite%20in%3D%22t%22%20in2%3D%22SourceGraphic%22%20operator%3D%22in%22%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%22pinched-cblur%22%20x%3D%22-50%25%22%20y%3D%22-50%25%22%20width%3D%22200%25%22%20height%3D%22200%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%221.2%22%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%22pinched-csoft%22%20x%3D%22-50%25%22%20y%3D%22-50%25%22%20width%3D%22200%25%22%20height%3D%22200%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%22.45%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2227%22%20cy%3D%2212%22%20r%3D%228.6%22%20fill%3D%22%23f4b3c2%22%20opacity%3D%22.55%22%20filter%3D%22url%28%23pinched-cblur%29%22%2F%3E%3Cg%20transform%3D%22translate%2836.4%2023%29%22%3E%3Cpath%20d%3D%22M0-2.6C.3-.9.8-.3%202.4%200%20.8.3.3.9%200%202.6-.3.9-.8.3-2.4%200-.8-.3-.3-.9%200-2.6Z%22%20fill%3D%22%23f2c14e%22%20stroke%3D%22%23c98a1c%22%20stroke-width%3D%22.4%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2814.6%203.6%29%22%3E%3Cpath%20d%3D%22M0-2.2C.3-.8.7-.3%202%200%20.7.3.3.8%200%202.2-.3.8-.7.3-2%200-.7-.3-.3-.8%200-2.2Z%22%20fill%3D%22%23e394ac%22%20stroke%3D%22%23bf6683%22%20stroke-width%3D%22.35%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%225%22%20r%3D%221%22%20fill%3D%22%23f2c14e%22%2F%3E%3Ccircle%20cx%3D%2217.5%22%20cy%3D%2220.5%22%20r%3D%22.8%22%20fill%3D%22%23e394ac%22%2F%3E%3C%21--%20rolled%20clay%20log%20handle%20with%20coil%20rings%20--%3E%3Cg%20transform%3D%22translate%285.6%2034.4%29%20rotate%28-45%29%22%3E%3Crect%20x%3D%22-.6%22%20y%3D%22-2.6%22%20width%3D%2223%22%20height%3D%226.6%22%20rx%3D%223.3%22%20fill%3D%22%23844733%22%20opacity%3D%22.22%22%20transform%3D%22translate%28.6%201%29%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22-3.3%22%20width%3D%2221.6%22%20height%3D%226.6%22%20rx%3D%223.3%22%20fill%3D%22url%28%23pinched-chandle%29%22%20stroke%3D%22%237a3f2c%22%20stroke-width%3D%22.55%22%20filter%3D%22url%28%23pinched-cgrain%29%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M5.2-3.1c1.3%202%201.3%204.2%200%206.2%22%20stroke%3D%22%237a3f2c%22%20stroke-width%3D%22.7%22%20opacity%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M6.2-2.9c1.1%201.9%201.1%203.9%200%205.8%22%20stroke%3D%22%23f1c7b2%22%20stroke-width%3D%22.55%22%20opacity%3D%22.75%22%2F%3E%3Cpath%20d%3D%22M10.4-3.2c1.3%202%201.3%204.3%200%206.3%22%20stroke%3D%22%237a3f2c%22%20stroke-width%3D%22.7%22%20opacity%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M11.4-3c1.1%201.9%201.1%204%200%205.9%22%20stroke%3D%22%23f1c7b2%22%20stroke-width%3D%22.55%22%20opacity%3D%22.75%22%2F%3E%3Cpath%20d%3D%22M15.6-3.1c1.3%202%201.3%204.2%200%206.2%22%20stroke%3D%22%237a3f2c%22%20stroke-width%3D%22.7%22%20opacity%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M16.6-2.9c1.1%201.9%201.1%203.9%200%205.8%22%20stroke%3D%22%23f1c7b2%22%20stroke-width%3D%22.55%22%20opacity%3D%22.75%22%2F%3E%3Cpath%20d%3D%22M1.8-1.9H19%22%20stroke%3D%22%23f6dccd%22%20stroke-width%3D%22.7%22%20opacity%3D%22.3%22%20stroke-dasharray%3D%222.2%203%22%2F%3E%3C%2Fg%3E%3C%21--%20sage%20collar%20where%20the%20star%20is%20pressed%20on%20--%3E%3Crect%20x%3D%2219%22%20y%3D%22-3.9%22%20width%3D%223.4%22%20height%3D%227.8%22%20rx%3D%221.7%22%20fill%3D%22%238fae7c%22%20stroke%3D%22%23557650%22%20stroke-width%3D%22.5%22%2F%3E%3Cpath%20d%3D%22M19.9-3.1v4%22%20stroke%3D%22%23d3e3c7%22%20stroke-width%3D%22.6%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.8%22%2F%3E%3C%2Fg%3E%3C%21--%20squished%20clay%20star%2C%20centre%20exactly%20%2827%2C12%29%20--%3E%3Cg%20transform%3D%22translate%2827%2012%29%20scale%281.07%29%22%3E%3Cpath%20d%3D%22M-1.17%20-7.82%20L2.16%20-3.82%20L7.25%20-3.32%20L4.53%200.75%20L6.01%205.85%20L0.64%204.28%20L-3.83%206.76%20L-4.13%201.90%20L-8.36%20-1.38%20L-3.20%20-3.11Z%22%20fill%3D%22%23844733%22%20opacity%3D%22.22%22%20stroke%3D%22%23844733%22%20stroke-width%3D%222.6%22%20stroke-linejoin%3D%22round%22%20transform%3D%22translate%28.7%201%29%22%2F%3E%3Cpath%20d%3D%22M-1.17%20-7.82%20L2.16%20-3.82%20L7.25%20-3.32%20L4.53%200.75%20L6.01%205.85%20L0.64%204.28%20L-3.83%206.76%20L-4.13%201.90%20L-8.36%20-1.38%20L-3.20%20-3.11Z%22%20fill%3D%22%23b97a18%22%20stroke%3D%22%23b97a18%22%20stroke-width%3D%223.3%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M-1.17%20-7.82%20L2.16%20-3.82%20L7.25%20-3.32%20L4.53%200.75%20L6.01%205.85%20L0.64%204.28%20L-3.83%206.76%20L-4.13%201.90%20L-8.36%20-1.38%20L-3.20%20-3.11Z%22%20fill%3D%22url%28%23pinched-cstar%29%22%20stroke%3D%22url%28%23pinched-cstar%29%22%20stroke-width%3D%222.3%22%20stroke-linejoin%3D%22round%22%20filter%3D%22url%28%23pinched-cgrain%29%22%2F%3E%3C%21--%20thumb-press%20dent%20in%20the%20middle%20--%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22.2%22%20rx%3D%222.9%22%20ry%3D%222.4%22%20fill%3D%22%23c98a1c%22%20opacity%3D%22.5%22%20filter%3D%22url%28%23pinched-csoft%29%22%2F%3E%3Cellipse%20cx%3D%22.5%22%20cy%3D%22.8%22%20rx%3D%222.3%22%20ry%3D%221.8%22%20fill%3D%22%23fbe08f%22%20opacity%3D%22.85%22%20filter%3D%22url%28%23pinched-csoft%29%22%2F%3E%3Cpath%20d%3D%22M-1.6%20.4c.6-1%202.2-1.2%203-.2%22%20stroke%3D%22%23fff4cf%22%20stroke-width%3D%22.4%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%20opacity%3D%22.7%22%2F%3E%3C%21--%20soft%20pressed-edge%20light%20and%20matte%20highlight%20--%3E%3Cpath%20d%3D%22M-5.6-2.6C-4.4-3.4-3.3-4%20-2.4-6.4%22%20stroke%3D%22%23fff6d8%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%20opacity%3D%22.85%22%2F%3E%3Cpath%20d%3D%22M4.6%204.6c-.4%201-1.2%201.8-2%202.2%22%20stroke%3D%22%23a86f12%22%20stroke-width%3D%22.7%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%20opacity%3D%22.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 27 12, pointer}
+/* Clay balloon scroll companion (clay-balloon.js). */
+.clay-balloon{position:fixed;top:0;right:12px;width:54px;height:72px;z-index:30;pointer-events:none;opacity:0}
+.clay-balloon.is-ready{opacity:1;transition:transform .45s cubic-bezier(.23,1,.32,1),opacity .4s ease}
+.clay-balloon svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 7px 7px #9c614b40)}
+.clay-balloon .cb-bob{animation:cb-bob 3.4s ease-in-out infinite alternate;transform-origin:50% 100%}
+.clay-balloon .cb-spark{opacity:0;transform-box:fill-box;transform-origin:center}
+.clay-balloon.cb-noroom{display:none}
+.clay-balloon.is-end .cb-hop{animation:cb-hop .7s cubic-bezier(.23,1,.32,1)}
+.clay-balloon.is-end .cb-spark{animation:cb-spark 1.6s var(--d) ease-out infinite}
+@keyframes cb-bob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-6px) rotate(3deg)}}
+@keyframes cb-hop{0%{transform:scale(1)}35%{transform:scale(1.14) translateY(-8px)}100%{transform:scale(1)}}
+@keyframes cb-spark{0%{opacity:0;scale:.4}30%{opacity:1;scale:1}100%{opacity:0;scale:.8}}
+.clay-balloon.cb-still,.clay-balloon.cb-still .cb-bob,.clay-balloon.cb-still .cb-hop{animation:none;transition:none}
+.clay-balloon.cb-still.is-end .cb-spark{animation:none;opacity:1}
+@media (prefers-reduced-motion:reduce){.clay-balloon,.clay-balloon .cb-bob,.clay-balloon .cb-hop{animation:none!important;transition:none!important}.clay-balloon.is-end .cb-spark{animation:none;opacity:1}}
+/* "Chipping in" as hand-made clay gifts (gift-stack.js): one per person, no names; a row up to 8, then a stacked heap. */
+.cg-stack{--gift:44px;margin-top:14px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 12px}
+.cg-pile{display:inline-flex;flex-direction:column-reverse;align-items:center}
+.cg-row{list-style:none;margin:0;padding:0;display:flex;gap:4px}
+.cg-stack.is-stacked .cg-row+.cg-row{margin-bottom:-9px}
+.cg-row li{position:relative;width:var(--gift);height:var(--gift)}
+.cg-gift{display:block;width:100%;height:100%;rotate:var(--tilt,0deg);overflow:visible}
+.cg-own{position:absolute;right:-4px;top:-5px;width:18px;height:18px;rotate:12deg}
+.cg-more{font-size:.82rem;color:var(--muted);padding-bottom:6px}
+.cg-own-note{display:inline-flex;align-items:center;gap:4px;font-size:.78rem;color:var(--muted);padding-bottom:6px}
+.cg-own-note svg{width:13px;height:13px}
+@media (max-width:420px){.cg-stack{--gift:33px}.cg-row{gap:3px}}
+/* A gift's name appears only on hover, keyboard focus or tap. */
+.cg-row li{cursor:default;border-radius:8px;outline-offset:2px}
+.cg-row li:hover,.cg-row li:focus{z-index:3}
+.cg-name{position:absolute;left:50%;bottom:calc(100% + 6px);translate:-50% 4px;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 10px;border-radius:20px;background:var(--forest);color:#fff;font-size:.78rem;line-height:1.3;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s ease,translate .16s cubic-bezier(.23,1,.32,1),visibility 0s linear .16s;box-shadow:0 4px 10px -4px #28372f66}
+.cg-row li:hover .cg-name,.cg-row li:focus .cg-name{opacity:1;visibility:visible;translate:-50% 0;transition-delay:0s}
+@media (prefers-reduced-motion:reduce){.cg-name{transition:opacity .16s ease,visibility 0s linear .16s}}
