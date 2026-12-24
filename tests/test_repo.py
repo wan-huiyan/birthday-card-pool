@@ -40,5 +40,19 @@ class Build(unittest.TestCase):
             self.assertTrue((out / "app.js").is_file())
 
 
+class Demo(unittest.TestCase):
+    def test_docs_demo_is_a_fresh_build(self):
+        files = lambda d: {p.relative_to(d).as_posix(): p.read_bytes() for p in d.rglob("*") if p.is_file()}
+        with tempfile.TemporaryDirectory() as tmp:
+            out = pathlib.Path(tmp) / "demo"
+            r = subprocess.run([sys.executable, "-B", str(ROOT / "tools" / "make_demo.py"), str(out)],
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            fresh, committed = files(out), files(ROOT / "docs" / "demo")
+            self.assertEqual(sorted(committed), sorted(fresh), "run python3 tools/make_demo.py")
+            self.assertEqual([n for n in fresh if fresh[n] != committed[n]], [], "run python3 tools/make_demo.py")
+            self.assertIn(b'<script src="demo.js"></script>', fresh["index.html"])
+
+
 if __name__ == "__main__":
     unittest.main()

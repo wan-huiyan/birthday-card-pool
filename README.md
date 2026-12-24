@@ -4,6 +4,8 @@ Every signer needs a claude.ai account, so if anyone in your group has none, use
 
 A Claude Code skill that builds a shared birthday page for a colleague or friend and publishes it as a claude.ai Artifact: a clay-style card everyone signs, an optional gift pool people join while signing, and a **Vote** button on each researched gift idea.
 
+**[Try the read-only demo](https://wan-huiyan.github.io/birthday-card-pool/demo/)**: a page built from the invented "Alex" example. No account is needed there, and nothing you type or tap is saved.
+
 [![GitHub release](https://img.shields.io/github/v/release/wan-huiyan/birthday-card-pool)](https://github.com/wan-huiyan/birthday-card-pool/releases)
 [![license](https://img.shields.io/github/license/wan-huiyan/birthday-card-pool)](LICENSE)
 [![last commit](https://img.shields.io/github/last-commit/wan-huiyan/birthday-card-pool)](https://github.com/wan-huiyan/birthday-card-pool/commits)
@@ -75,6 +77,7 @@ Each birthday is published as its own Artifact, so it gets its own shared databa
 
 - Python 3 (standard library only) to build.
 - Optional, only to re-record the intro video: Node, Playwright and ffmpeg (`docs/intro/README.md`).
+- The demo in `docs/demo/` is built by `python3 tools/make_demo.py`; run it again after changing the template, the example or the fake runtime (the tests fail until you do).
 
 ## Version history
 

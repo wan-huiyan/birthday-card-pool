@@ -1,0 +1,18 @@
+/* motion-card: the card section's motion. Hidden-before-reveal states apply only once motion-card.js has run
+   (html.motion-card-ready); notes and stamps are never hidden by CSS, only by a running WAAPI animation. */
+
+/* Section entrance: heading words and the sign panel wait off-focus until the section scrolls into view. */
+.mc-word{display:inline-block}
+html.motion-card-ready #card:not(.mc-in) .card-heading h2 .mc-word,
+html.motion-card-ready #card:not(.mc-in) #sign-panel{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  html.motion-card-ready #card:not(.mc-in) .card-heading h2 .mc-word{transform:translateY(.55em)}
+  html.motion-card-ready #card:not(.mc-in) #sign-panel{transform:translateY(36px)}
+}
+
+/* Signing burst: one fixed, clipped layer on body, so particles never cause page overflow or catch clicks. */
+.mc-burst{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:80;contain:strict}
+.mc-p{position:absolute;display:block;width:18px;height:18px;will-change:transform,opacity}
+.mc-p svg{display:block;width:100%;height:100%;fill:currentColor}
+.mc-p2{width:8px;height:14px;border-radius:2px;background:currentColor}
+.mc-p3{width:9px;height:9px;border-radius:50%;background:currentColor}

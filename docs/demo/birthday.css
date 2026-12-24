@@ -1,0 +1,51 @@
+/* A birthday keepsake in the page's existing paper, forest and clay palette. */
+:root{--birthday-rose:#a96e72;--birthday-blush:#f6e8e3}
+.birthday-hero{grid-template-columns:1.05fr 1fr;gap:44px;padding-top:42px;padding-bottom:58px}
+.birthday-hero h1{font-size:clamp(62px,6.1vw,82px);line-height:1.02;letter-spacing:-.045em}
+.birthday-hero h1 em{color:var(--birthday-rose)}
+.birthday-hero .eyebrow{color:#8f7064}
+.birthday-hero .little-line{background:#b38c7c}
+.birthday-hero-actions{display:flex;align-items:center;gap:23px;flex-wrap:wrap;margin-top:27px}
+.birthday-hero-actions .hero-button{margin-top:0}
+.birthday-call-link{display:inline-flex;align-items:center;gap:9px;font-size:.8rem;color:#6e7666;padding:8px 0;border-bottom:1px solid #d7dcca;line-height:1.3}
+.birthday-call-link:hover{color:var(--birthday-rose);border-color:#c69b92}
+.birthday-call-link>span{font-size:1.05rem}
+.birthday-hero-visual{position:relative;justify-self:end;width:100%;max-width:480px;padding:17px 13px 23px 20px;isolation:isolate}
+.birthday-portrait{aspect-ratio:1;overflow:hidden;border-radius:46% 46% 19px 19px;background:#f2eee5;border:8px solid #f5f0e7;box-shadow:0 17px 45px #65514212;position:relative}
+.birthday-portrait>img{width:100%;height:100%;object-fit:contain}
+.birthday-portrait-note{position:absolute;bottom:2px;right:-4px;background:#fffcf5;border:1px solid #e6dacb;padding:8px 23px 10px;border-radius:3px;font-family:var(--serif);font-size:1.55rem;font-style:italic;line-height:1.25;color:#927365;transform:rotate(-5deg);box-shadow:0 4px 9px #80634b0a}
+.birthday-love-note{position:absolute;top:16px;left:0;font-size:.66rem;letter-spacing:.08em;line-height:1.5;color:#8b7665;transform:rotate(-7deg);padding:14px 10px;background:#fafbf8ed;border:1px solid #e0dfd0;border-radius:50%;width:92px;height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 0 0 6px var(--paper)}
+.birthday-love-note em{font-family:var(--serif);font-weight:400;font-size:1.05rem;letter-spacing:0;color:#6c7a5f}
+.birthday-keepsake{margin-top:55px;padding:33px 35px 27px;background:#f2f0e8;border:1px solid #e5dfd3;border-radius:18px;display:grid;grid-template-columns:minmax(225px,.62fr) minmax(0,1.45fr);gap:38px;align-items:center;scroll-margin-top:26px;position:relative}
+.birthday-keepsake-copy .eyebrow{font-size:.64rem;letter-spacing:.13em;color:#987668;margin-bottom:15px}
+.birthday-keepsake-copy h2{font-size:3rem;line-height:.98;letter-spacing:-.035em;color:#40513f}
+.birthday-keepsake-copy>p:not(.eyebrow){font-size:.875rem;line-height:1.75;color:#737365;margin-top:20px;max-width:280px}
+.birthday-keepsake-copy>p.birthday-keepsake-soft{font-family:var(--serif);font-size:1.3rem;font-style:italic;line-height:1.35;color:#927266;margin-top:15px}
+.birthday-keepsake-copy .text-button{font-size:.78rem;display:inline-flex;align-items:center;gap:11px;margin-top:22px;text-decoration-color:#a7b099}
+.birthday-call-figure{min-width:0;position:relative}
+.birthday-call-art{position:relative;display:block;padding:7px;width:100%;background:#fffcf6;border:1px solid #e1d5c3;border-radius:13px;box-shadow:0 9px 22px #69533e0c;overflow:hidden;transition:box-shadow .2s,border-color .2s}
+.birthday-call-art:hover{border-color:#c7b79f;box-shadow:0 12px 27px #69533e16}
+.birthday-call-art>img{width:100%;height:auto;border-radius:8px;background:#f1eee5}
+.birthday-enlarge-note{position:absolute;bottom:19px;right:18px;padding:5px 11px;font-size:.64rem;line-height:1.4;color:#5d6c52;background:#fffcf4ed;border:1px solid #e7dfd0;border-radius:20px;box-shadow:0 3px 9px #6653410a}
+.birthday-call-figure>figcaption{font-size:.66rem;color:#8b8274;margin-top:11px;text-align:center;letter-spacing:.015em}
+body.birthday-dialog-open{overflow:hidden}
+.birthday-dialog{padding:0;width:min(1150px,calc(100% - 44px));max-height:calc(100dvh - 48px);color:var(--ink);background:var(--paper);border:1px solid #e5ddcd;border-radius:18px;overflow:auto;overscroll-behavior:contain;box-shadow:0 20px 100px #2630254d}
+.birthday-dialog::backdrop{background:#2b30256b;backdrop-filter:blur(6px)}
+.birthday-dialog-heading{display:flex;justify-content:space-between;align-items:start;gap:22px;padding:26px 28px 13px}
+.birthday-dialog-heading .eyebrow{font-size:.64rem;letter-spacing:.13em;color:#927464}
+.birthday-dialog-heading h2{font-size:2.5rem;line-height:1.12;margin-top:6px;letter-spacing:-.025em}
+.birthday-dialog-close{width:40px;height:40px;border-radius:50%;flex-shrink:0;border:1px solid #dce0d1;background:white;font-family:var(--sans);font-size:1.6rem;font-weight:400;line-height:1;display:grid;place-items:center;padding:0;color:#617058}
+.birthday-dialog-close:hover{background:var(--sage)}
+.birthday-dialog-toolbar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:0 28px 20px}
+.birthday-dialog-toolbar p{font-size:.82rem;color:var(--muted);line-height:1.6}
+.birthday-dialog-toolbar .button{font-size:.76rem;min-height:38px;padding:8px 14px;white-space:nowrap}
+.birthday-art-viewport{margin:0 20px;overflow:auto;max-height:calc(100dvh - 250px);min-height:160px;border:1px solid #e5ddcf;border-radius:11px;background:#f3ede2;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bdc7b1 #f3ede2}
+.birthday-art-viewport>img{width:100%;height:auto;max-width:none;display:block;margin:0 auto}
+.birthday-art-viewport.is-zoomed>img{width:max(150%,1100px);max-width:none}
+.birthday-art-viewport:focus-visible{outline-offset:3px}
+.birthday-dialog-help{font-size:.72rem;color:#7f8176;margin:13px 25px 20px;text-align:center}
+@media(max-width:1100px){.birthday-hero{gap:24px}.birthday-hero h1{font-size:64px}.birthday-hero-visual{max-width:430px;padding-left:16px}.birthday-hero-actions{gap:18px}.birthday-call-link{font-size:.75rem}.birthday-keepsake{grid-template-columns:minmax(200px,.65fr) minmax(0,1.35fr);gap:26px;padding:28px}.birthday-keepsake-copy h2{font-size:2.6rem}.birthday-keepsake-copy>p:not(.eyebrow){font-size:.82rem}.birthday-keepsake-copy>p.birthday-keepsake-soft{font-size:1.2rem}}
+@media(max-width:850px){.birthday-hero{gap:14px;padding-top:33px;padding-bottom:43px}.birthday-hero h1{font-size:57px}.birthday-hero-visual{padding:15px 7px 20px 12px}.birthday-portrait{border-width:6px}.birthday-love-note{width:73px;height:73px;top:4px;font-size:.57rem}.birthday-love-note em{font-size:.87rem}.birthday-portrait-note{font-size:1.35rem;padding:7px 19px}.birthday-hero-actions{gap:15px;margin-top:23px}.birthday-hero-actions .hero-button{padding:11px 17px;font-size:.83rem}.birthday-keepsake{grid-template-columns:minmax(170px,.6fr) minmax(0,1.2fr);gap:24px;padding:26px}.birthday-keepsake-copy h2{font-size:2.4rem}.birthday-keepsake-copy>p:not(.eyebrow){font-size:.8rem;margin-top:14px}.birthday-keepsake-copy>p.birthday-keepsake-soft{font-size:1.15rem}.birthday-keepsake-copy .eyebrow{font-size:.6rem}.birthday-keepsake-copy .text-button{font-size:.74rem;margin-top:17px}.birthday-enlarge-note{font-size:.57rem;padding:4px 8px;bottom:15px;right:13px}}
+@media(max-width:650px){.birthday-hero{grid-template-columns:1fr;gap:20px;padding-top:30px;padding-bottom:38px}.birthday-hero h1{font-size:clamp(43px,12.6vw,56px);line-height:1.02}.birthday-hero .hero-description{font-size:.9rem;margin-top:20px}.birthday-hero .eyebrow{font-size:.63rem}.birthday-hero-actions{margin-top:23px;gap:18px}.birthday-hero-actions .hero-button{font-size:.82rem;min-height:45px;padding:11px 17px}.birthday-call-link{font-size:.73rem;gap:6px}.birthday-hero .hero-caption{font-size:.68rem;margin-top:17px}.birthday-hero-visual{width:87%;max-width:340px;justify-self:center;padding:14px 10px 20px 13px;margin-top:2px}.birthday-portrait{border-width:6px;border-radius:45% 45% 16px 16px}.birthday-love-note{width:74px;height:74px;left:-6px;top:5px;font-size:.55rem;box-shadow:0 0 0 5px var(--paper)}.birthday-love-note em{font-size:.9rem}.birthday-portrait-note{font-size:1.35rem;right:-5px;bottom:0;padding:8px 19px}.birthday-keepsake{grid-template-columns:1fr;gap:23px;padding:26px 21px 22px;margin-top:36px;border-radius:14px}.birthday-keepsake-copy .eyebrow{font-size:.6rem;margin-bottom:11px}.birthday-keepsake-copy h2{font-size:2.35rem;line-height:1.04}.birthday-keepsake-copy h2 br{display:none}.birthday-keepsake-copy>p:not(.eyebrow){font-size:.84rem;max-width:none;line-height:1.7;margin-top:14px}.birthday-keepsake-copy>p.birthday-keepsake-soft{font-size:1.23rem;line-height:1.4;margin-top:11px}.birthday-keepsake-copy .text-button{font-size:.75rem;margin-top:15px}.birthday-call-art{padding:5px;border-radius:10px}.birthday-call-art>img{border-radius:6px}.birthday-enlarge-note{font-size:.59rem;bottom:13px;right:12px}.birthday-call-figure>figcaption{font-size:.61rem;margin-top:9px}.birthday-dialog{width:calc(100% - 18px);max-height:calc(100dvh - 22px);border-radius:13px}.birthday-dialog-heading{padding:22px 20px 12px;gap:14px}.birthday-dialog-heading h2{font-size:2rem;line-height:1.05;margin-top:8px}.birthday-dialog-heading .eyebrow{font-size:.59rem;letter-spacing:.11em}.birthday-dialog-close{width:36px;height:36px;font-size:1.45rem}.birthday-dialog-toolbar{padding:0 20px 17px;gap:14px;align-items:end}.birthday-dialog-toolbar p{font-size:.73rem;max-width:180px}.birthday-dialog-toolbar .button{font-size:.7rem;min-height:37px;padding:8px 11px}.birthday-art-viewport{margin:0 11px;max-height:calc(100dvh - 238px);border-radius:8px;min-height:0}.birthday-art-viewport.is-zoomed>img{width:950px}.birthday-dialog-help{font-size:.67rem;margin:13px 19px 18px}}
+@media(max-width:360px){.birthday-hero h1{font-size:43px}.birthday-hero-actions{gap:13px}.birthday-call-link{font-size:.69rem}.birthday-hero-actions .hero-button{padding-inline:14px;font-size:.8rem}.birthday-hero-visual{width:90%}.birthday-keepsake{padding:24px 18px 19px}.birthday-keepsake-copy h2{font-size:2.15rem}.birthday-dialog-heading h2{font-size:1.8rem}}
+@media(prefers-reduced-motion:reduce){.birthday-call-art,.birthday-call-link{transition:none}}

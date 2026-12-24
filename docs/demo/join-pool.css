@@ -1,0 +1,25 @@
+/* Joining is a name and a show of hands; money stays a rough group estimate. */
+.pool-estimated-total .pool-total-label{font-size:.92rem;color:var(--muted)}
+.pool-estimated-total>strong{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;font-family:var(--serif);font-weight:400;font-size:clamp(42px,5vw,66px);letter-spacing:-.035em;line-height:1.15;color:var(--forest);margin-top:8px}
+.pool-estimated-total>strong>span{overflow-wrap:anywhere;min-width:0}
+.pool-estimated-total .pool-range-divider{font-size:.65em;font-weight:400;color:#85917c}
+#pool-estimate-note{font-size:.875rem;line-height:1.6;color:var(--muted);margin-top:10px;max-width:500px}
+.pool-guideline{margin-top:20px;padding:15px 16px;background:#edf1e6;border:1px solid #e0e6d8;border-radius:8px;font-size:.94rem;line-height:1.65;color:var(--forest)}
+.pool-guideline strong{font-weight:600;white-space:nowrap}
+.pool-form-intro{font-size:1rem;line-height:1.6}
+.pool-form-card .pool-field{font-size:.9rem}
+.pool-form-card .pool-field input{font-size:1rem;min-height:48px}
+.pool-form-card .pool-submit{font-size:.94rem;min-height:48px;margin-top:18px}
+.pool-own-note{font-size:.875rem;line-height:1.6}
+.pool-save-note{font-size:.9rem;line-height:1.6}
+.pool-person-name{font-size:.94rem}
+.pool-person-status{font-size:.875rem;color:#607354;line-height:1.4;text-align:right;white-space:nowrap}
+.pool-person-actions .text-button{font-size:.875rem;min-height:36px}
+.pool-data-note{font-size:.875rem;line-height:1.65}
+.pool-count{font-size:.92rem}
+.pool-roster-heading>span{font-size:.875rem}
+.pool-roster-empty{font-size:.94rem}
+.pool-preferences .gift-controls{grid-template-columns:minmax(0,1fr);gap:0}
+@media(max-width:850px){.pool-estimated-total>strong{font-size:52px;gap:7px}.pool-person-main{grid-template-columns:minmax(0,1fr)}.pool-person-status{text-align:left}.pool-person-actions{gap:17px}.pool-preferences .gift-controls{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:650px){.pool-estimated-total>strong{font-size:54px;gap:9px}.pool-form-card{padding:25px 21px}.pool-form-card h3{font-size:2.2rem;max-width:none}.pool-guideline{margin-top:18px;padding:14px 15px}.pool-form-intro{font-size:1rem}.pool-person-main{grid-template-columns:minmax(0,1fr) auto}.pool-person-status{text-align:right}.pool-person-actions{gap:20px}.pool-preferences .gift-controls{grid-template-columns:1fr}.pool-live-row{gap:10px}.pool-count{font-size:.92rem}}
+@media(max-width:360px){.pool-estimated-total>strong{font-size:46px;gap:7px}.pool-person-main{grid-template-columns:minmax(0,1fr)}.pool-person-status{text-align:left}}
