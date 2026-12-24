@@ -19,7 +19,7 @@
   const q = new URLSearchParams(location.search);
   const me = q.get('user') === 'none' ? null : 'me-123';
   const store = {
-    pool: { a1: { name:'Ash', message:'Happy birthday!', inPool:true, createdAt:1 }, b2: { name:'Bea', message:'Yay', inPool:true, createdAt:2 }, c3: { name:'Cal', message:'HB', inPool:true, createdAt:3 }, d4: { name:'Dee', message:'xx', inPool:true, createdAt:4 }, e5: { name:'Eve', message:'!', inPool:true, createdAt:5 }, f6: { name:'Fin', message:'!', inPool:true, createdAt:6 } },
+    pool: { a1: { name:'Ash', message:'Happy birthday!', inPool:true, createdAt:1 }, b2: { name:'Bea', message:'Hope there is cake.', inPool:true, createdAt:2 }, c3: { name:'Cal', message:'Another year of excellent coffee!', inPool:true, createdAt:3 }, d4: { name:'Dee', message:'Lots of love from me and the cat', inPool:true, createdAt:4 }, e5: { name:'Eve', message:'May all your plants see another birthday', inPool:true, createdAt:5 }, f6: { name:'Fin', message:'Best desk neighbour ever', inPool:true, createdAt:6 } },
     votes: {},
   };
   // Seed the votes from the page's own data. A page without event.js derives the categories from the gifts.
